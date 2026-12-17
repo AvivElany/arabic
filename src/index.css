@@ -12,11 +12,21 @@ html, body {
     scroll-behavior: smooth;
 }
 
+/* עיצוב שטח: רקע חול, דיו כהה, כותרות Heebo */
 body {
     font-family: 'Assistant', 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
     line-height: 1.6;
-    color: #333;
-    background-color: #fff;
+    color: #1d2216;
+    background-color: #f3f0e6;
+}
+
+h1, h2, h3 {
+    font-family: 'Heebo', 'Assistant', sans-serif;
+    line-height: 1.2;
+}
+
+[lang="ar"] {
+    font-family: 'Noto Naskh Arabic', 'Segoe UI', Tahoma, sans-serif;
 }
 
 /* מובייל - עד 650px */

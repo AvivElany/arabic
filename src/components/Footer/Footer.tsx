@@ -1,45 +1,62 @@
 import { Link } from 'react-router-dom'
 import './Footer.css'
+import { routines } from '../../data/routines'
 
-/*interface IFooterProps {
+const resources = [
+    { href: 'https://milon.madrasafree.com/', label: 'מילון ערבי-עברי' },
+    { href: 'https://www.arabic-keyboard.org/', label: 'מקלדת ערבית' },
+    { href: 'https://he.wikipedia.org/wiki/%D7%A2%D7%A8%D7%91%D7%99%D7%AA', label: 'ערבית – ויקיפדיה' },
+    { href: 'https://he.wikibooks.org/wiki/%D7%A2%D7%A8%D7%91%D7%99%D7%AA', label: 'שיעורי ערבית – ויקיספר' },
+]
 
-}*/
-
-export default function Footer(/*props: IFooterProps*/) {
+export default function Footer() {
 
     return (
         <footer className="Footer">
-            <div className='footer-parts'>
-                <div className="footer-part1">
-                    הפרויקט נוצר באהבה גדולה ובהתנדבות ומיועד לכם ובשבילכם. <br/> גם אם הוא עזר במעט הוא מילא את ייעודו בהצלחה!<br />
+            <div className="footer__inner">
+                <div className="footer__about">
+                    <p className="footer__brand">פק"ל ערבית ללוחמים</p>
+                    <p>הפרויקט נוצר באהבה גדולה ובהתנדבות, ומיועד לכם ובשבילכם. גם אם עזר במעט – מילא את ייעודו.</p>
+                    <p className="footer__warning">אין להזין באתר מידע מסווג.</p>
                 </div>
 
-                <div className="footer-part2">
-                    <h2 className="footer-heading">ניווט מהיר</h2>
-                <ul>
-                    <li><a href="https://milon.madrasafree.com/" target='_blank' rel='noopener noreferrer'>מילון ערבי-עברי</a></li>
-                    <li><a href='https://www.arabic-keyboard.org/' target='_blank' rel='noopener noreferrer'>מקלדת ערבית</a></li>
-                    <li><a href='https://he.wikipedia.org/wiki/%D7%A2%D7%A8%D7%91%D7%99%D7%AA' target='_blank' rel='noopener noreferrer'>ערבית - ויקיפדיה</a></li>
-                    <li><a href='https://he.wikibooks.org/wiki/%D7%A2%D7%A8%D7%91%D7%99%D7%AA' target='_blank' rel='noopener noreferrer'>שיעורי ערבית - ויקיספר</a></li>
-                </ul>
-                </div>
+                <nav className="footer__col" aria-labelledby="footer-routines">
+                    <h2 id="footer-routines" className="footer-heading">פק"לים</h2>
+                    <ul>
+                        {routines.map(r => <li key={r.to}><Link to={r.to}>{r.name}</Link></li>)}
+                        <li><Link to="/vocabulary">אוצר מילים</Link></li>
+                        <li><Link to="/arabic-alphabet">האלפבית הערבי</Link></li>
+                    </ul>
+                </nav>
 
-                <div className="footer-part3">
-                    <img src="/picture/logo-salam.jpg" alt="" className="symbol" />
-                </div>
+                <nav className="footer__col" aria-labelledby="footer-resources">
+                    <h2 id="footer-resources" className="footer-heading">מקורות נוספים</h2>
+                    <ul>
+                        {resources.map(r => (
+                            <li key={r.href}>
+                                <a href={r.href} target="_blank" rel="noopener noreferrer">
+                                    {r.label}<span className="sr-only"> (נפתח בחלון חדש)</span>
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+                </nav>
+
+                <nav className="footer__col" aria-labelledby="footer-site">
+                    <h2 id="footer-site" className="footer-heading">האתר</h2>
+                    <ul>
+                        <li><Link to="/DevPage">אודות</Link></li>
+                        <li><Link to="/contact">צור קשר</Link></li>
+                        <li><Link to="/accessibility">הצהרת נגישות</Link></li>
+                        <li><Link to="/privacy">מדיניות פרטיות</Link></li>
+                    </ul>
+                </nav>
             </div>
 
-            <nav className="footer-legal" aria-label="מידע משפטי">
-                <Link to="/accessibility">הצהרת נגישות</Link>
-                <span aria-hidden="true">|</span>
-                <Link to="/privacy">מדיניות פרטיות</Link>
-            </nav>
-
-            <div className="footer-credits">
+            <div className="footer__credits">
                 <p>
-                    כל הזכויות שמורות
-                    &nbsp;<Link className="god" to="/DevPage">לאביב אילני מפתח פולסטאק</Link>&nbsp;
-                    | © {new Date().getFullYear()}</p>
+                    © {new Date().getFullYear()} כל הזכויות שמורות ל<Link to="/DevPage">אביב אילני</Link>, מפתח פולסטאק
+                </p>
             </div>
         </footer>
     )

@@ -4,7 +4,7 @@
 // fields left empty are simply not displayed.
 
 export const siteInfo = {
-    siteName: 'פק"ל ערבית ללוחמי גדוד 9311',
+    siteName: 'פק"ל ערבית ללוחמים',
     owner: 'אביב אילני',
     accessibilityCoordinator: 'אביב אילני',
     email: '',

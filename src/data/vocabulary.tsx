@@ -1,4 +1,9 @@
-import type { IWord } from '../components/WordTable/WordTable'
+export interface IWord {
+    hebrew: string;
+    taatik: string;
+    arabic: string;
+    english: string;
+}
 
 export interface IVocabularyCategory {
     category: string;

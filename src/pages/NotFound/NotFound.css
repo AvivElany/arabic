@@ -1,6 +1,6 @@
 .NotFound {
     min-height: 100vh;
-    background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%);
+    background: linear-gradient(135deg, #34421f 0%, #24400f 100%);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -14,10 +14,10 @@
     width: 100%;
     background: rgba(255, 255, 255, 0.95);
     border-radius: 16px;
-    box-shadow: 0 20px 60px rgba(46, 125, 50, 0.3);
+    box-shadow: 0 20px 60px rgba(52, 66, 31, 0.3);
     overflow: hidden;
     backdrop-filter: blur(10px);
-    border: 2px solid rgba(76, 175, 80, 0.2);
+    border: 2px solid rgba(75, 93, 44, 0.2);
 }
 
 .notfound-content {
@@ -31,7 +31,7 @@
 .notfound-text {
     padding: 3rem;
     text-align: center;
-    color: #1b5e20;
+    color: #24400f;
     width: 100%;
 }
 
@@ -39,11 +39,11 @@
     font-size: 6rem;
     font-weight: 900;
     margin: 0;
-    background: linear-gradient(45deg, #2e7d32, #4caf50);
+    background: linear-gradient(45deg, #34421f, #4b5d2c);
     background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    text-shadow: 0 10px 20px rgba(46, 125, 50, 0.3);
+    text-shadow: 0 10px 20px rgba(52, 66, 31, 0.3);
     line-height: 1;
     margin-bottom: 1rem;
 }
@@ -52,13 +52,13 @@
     font-size: 2rem;
     font-weight: 600;
     margin: 0 0 1.5rem 0;
-    color: #2e7d32;
+    color: #34421f;
 }
 
 .notfound-description {
     font-size: 1.1rem;
     line-height: 1.6;
-    color: #388e3c;
+    color: #34421f;
     margin-bottom: 2.5rem;
     max-width: 400px;
     margin-left: auto;
@@ -87,40 +87,40 @@
 }
 
 .btn-home {
-    background: #2e7d32;
+    background: #34421f;
     color: white;
-    box-shadow: 0 4px 15px rgba(46, 125, 50, 0.4);
+    box-shadow: 0 4px 15px rgba(52, 66, 31, 0.4);
 }
 
 .btn-home:hover {
-    background: #1b5e20;
+    background: #24400f;
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(46, 125, 50, 0.5);
+    box-shadow: 0 6px 20px rgba(52, 66, 31, 0.5);
 }
 
 .btn-back {
     background: transparent;
-    color: #2e7d32;
-    border: 2px solid #2e7d32;
+    color: #34421f;
+    border: 2px solid #34421f;
 }
 
 .btn-back:hover {
-    background: #2e7d32;
+    background: #34421f;
     color: white;
     transform: translateY(-2px);
-    box-shadow: 0 4px 15px rgba(46, 125, 50, 0.4);
+    box-shadow: 0 4px 15px rgba(52, 66, 31, 0.4);
 }
 
 .notfound-footer {
-    background: rgba(76, 175, 80, 0.1);
+    background: rgba(75, 93, 44, 0.1);
     padding: 1.5rem;
     text-align: center;
-    border-top: 1px solid rgba(46, 125, 50, 0.2);
+    border-top: 1px solid rgba(52, 66, 31, 0.2);
 }
 
 .notfound-footer p {
     margin: 0;
-    color: #388e3c;
+    color: #34421f;
     font-size: 0.9rem;
     font-weight: 500;
 }
@@ -135,7 +135,7 @@
 
 .notfound-footer-link:hover {
     text-decoration: underline;
-    color: #2e7d32;
+    color: #34421f;
 }
 
 /* Tooltip Styles */
@@ -156,7 +156,7 @@
     visibility: hidden;
     transition: all 0.3s ease;
     z-index: 1000;
-    box-shadow: 0 4px 12px rgba(27, 94, 32, 0.3);
+    box-shadow: 0 4px 12px rgba(52, 66, 31, 0.3);
     margin-bottom: 8px;
     direction: rtl;
 }
@@ -168,7 +168,7 @@
     left: 50%;
     transform: translateX(-50%);
     border: 6px solid transparent;
-    border-top-color: #1b5e20;
+    border-top-color: #24400f;
     opacity: 0;
     visibility: hidden;
     transition: all 0.3s ease;

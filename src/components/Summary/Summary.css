@@ -1,87 +1,28 @@
-
 .Summary {
-    max-width: 1000px;
-    margin: 30px auto;
-    padding: 0 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    max-width: 1200px;
+    margin: 1.25rem auto 1rem;
+    padding: 0.9rem 1.1rem;
     direction: rtl;
-}
-
-.summary-container {
-    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
-    border-radius: 15px;
-    padding: 25px 30px;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
-    border: 1px solid #e9ecef;
-    position: relative;
-    overflow: hidden;
-    transition: all 0.3s ease;
-}
-
-.summary-container::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 3px;
-    background: linear-gradient(90deg, #57cf33 0%, #28a745 100%);
-}
-
-.summary-container:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+    text-align: right;
+    background: #fff6df;
+    border: 1px solid #ecd29a;
+    border-right: 5px solid #e3a72f;
+    border-radius: 12px;
 }
 
 .summary-icon {
-    font-size: 24px;
-    text-align: center;
-    margin-bottom: 15px;
-    opacity: 0.8;
+    flex: none;
+    margin-top: 0.3rem;
+    color: #8a5a00;
+    font-size: 1.15rem;
 }
 
 .summary-text {
-    font-family: "Assistant", sans-serif;
-    font-weight: 500;
-    color: #908d8d;
-    font-size: 24px;
-    line-height: 1.6;
     margin: 0;
-    text-align: center;
-    letter-spacing: 0.5px;
-}
-
-/* Responsive Design */
-@media (max-width: 768px) {
-    .Summary {
-        margin: 20px auto;
-        padding: 0 15px;
-    }
-    
-    .summary-container {
-        padding: 20px 25px;
-    }
-    
-    .summary-text {
-        font-size: 16px;
-        line-height: 1.5;
-    }
-    
-    .summary-icon {
-        font-size: 20px;
-        margin-bottom: 12px;
-    }
-}
-
-@media (max-width: 480px) {
-    .Summary {
-        padding: 0 10px;
-    }
-    
-    .summary-container {
-        padding: 18px 20px;
-    }
-    
-    .summary-text {
-        font-size: 15px;
-    }
+    color: #3d3420;
+    font-size: 1.02rem !important;
+    line-height: 1.6;
 }

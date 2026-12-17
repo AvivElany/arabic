@@ -1,4 +1,5 @@
 import './SayHallo.css'
+import BrandMark from '../BrandMark/BrandMark'
 import { useState, useEffect, useRef } from 'react'
 import { motion, useInView } from 'motion/react'
 
@@ -33,11 +34,7 @@ export default function SayHallo(/*props: ISayHalloProps*/) {
             animate={isInView ? { opacity: 1 } : { opacity: 0 }}
             transition={{ duration: 1 }}
         >
-            <img 
-                src="/picture/symbol_black.jpg" 
-                className="symbol"
-                alt='סמל הפק"ל'
-            />
+            <BrandMark size={120} className="symbol" />
             <h1 className='typing-animation'>
                 {displayedText}
             </h1>

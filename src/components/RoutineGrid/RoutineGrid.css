@@ -1,0 +1,80 @@
+.RoutineGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    direction: rtl;
+}
+
+.routine-card {
+    height: 100%;
+    min-height: 160px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.2rem 1.3rem;
+    box-sizing: border-box;
+    background: #ffffff;
+    border: 1px solid #ddd6c3;
+    border-top: 5px solid #34421f;
+    border-radius: 14px;
+    color: #1d2216;
+    text-decoration: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.routine-card:hover {
+    color: #1d2216;
+    border-top-color: #e3a72f;
+    box-shadow: 0 6px 18px rgba(29, 34, 22, 0.12);
+}
+
+.routine-card__name {
+    font-family: 'Heebo', sans-serif;
+    font-size: 1.35rem;
+    font-weight: 800;
+}
+
+.routine-card__desc {
+    color: #4a4f40;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.routine-card__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+    color: #4b5d2c;
+    font-size: 0.92rem;
+    font-weight: 700;
+}
+
+@media (max-width: 650px) {
+    .RoutineGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.7rem;
+    }
+
+    .routine-card {
+        min-height: 130px;
+        padding: 0.9rem 1rem;
+    }
+
+    .routine-card__name {
+        font-size: 1.15rem;
+    }
+
+    .routine-card__desc {
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 360px) {
+    .RoutineGrid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

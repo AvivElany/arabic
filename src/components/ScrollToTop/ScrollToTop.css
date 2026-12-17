@@ -1,11 +1,11 @@
 .scroll-to-top-btn {
     position: fixed;
-    bottom: 100px;
+    bottom: calc(var(--tabbar-h) + 40px);
     right: 20px;
     width: 50px;
     height: 50px;
     border-radius: 50%;
-    background-color: #57cf33;
+    background-color: #4b5d2c;
     border: none;
     color: white;
     font-size: 20px;
@@ -20,7 +20,7 @@
 }
 
 .scroll-to-top-btn:hover {
-    background-color: #45a528;
+    background-color: #4b5d2c;
     transform: translateY(-2px);
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
 }
@@ -32,7 +32,7 @@
 /* מובייל - עד 650px */
 @media (max-width: 650px) {
     .scroll-to-top-btn {
-        bottom: 80px;
+        bottom: calc(var(--tabbar-h) + 20px);
         right: 15px;
         width: 45px;
         height: 45px;
@@ -43,7 +43,7 @@
 /* טאבלט - 651px עד 900px */
 @media (min-width: 651px) and (max-width: 900px) {
     .scroll-to-top-btn {
-        bottom: 90px;
+        bottom: calc(var(--tabbar-h) + 30px);
         right: 18px;
         width: 48px;
         height: 48px;
@@ -54,7 +54,7 @@
 /* דסקטופ קטן - 901px עד 1200px */
 @media (min-width: 901px) and (max-width: 1200px) {
     .scroll-to-top-btn {
-        bottom: 100px;
+        bottom: calc(var(--tabbar-h) + 40px);
         right: 25px;
         width: 52px;
         height: 52px;
@@ -65,7 +65,7 @@
 /* דסקטופ גדול - מעל 1200px */
 @media (min-width: 1201px) {
     .scroll-to-top-btn {
-        bottom: 120px;
+        bottom: calc(var(--tabbar-h) + 60px);
         right: 30px;
         width: 55px;
         height: 55px;

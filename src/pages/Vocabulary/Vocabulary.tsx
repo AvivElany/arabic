@@ -2,109 +2,128 @@ import './Vocabulary.css'
 import { vocabulary } from '../../data/vocabulary'
 import WordTable from '../../components/WordTable/WordTable'
 import SearchFilter from '../../components/SearchFilter/SearchFilter'
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import Title from '../../components/Title/Title'
-import { matchesSearch } from '../../utils/searchText'
-
-type Filter = 'all' | 'essential' | string
-
-const ALL = 'all'
-const ESSENTIAL = 'essential'
-
-// first-contact categories ("חיוני בשטח") come first, the rest keep their order
-const categories = [...vocabulary.filter(c => c.essential), ...vocabulary.filter(c => !c.essential)]
-
-const totalWords = vocabulary.reduce((sum, c) => sum + c.words.length, 0)
 
 export default function Vocabulary() {
     const [searchTerm, setSearchTerm] = useState('');
-    const [filter, setFilter] = useState<Filter>(ALL);
+    const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
 
-    const searching = searchTerm.trim() !== '';
+    // פילטור על פי החיפוש
+    const filteredVocabulary = vocabulary.map(category => ({
+        ...category,
+        words: category.words.filter(word => 
+            word.hebrew.toLowerCase().includes(searchTerm.toLowerCase()) ||
+            word.taatik.toLowerCase().includes(searchTerm.toLowerCase()) ||
+            word.arabic.includes(searchTerm) ||
+            word.english.toLowerCase().includes(searchTerm.toLowerCase())
+        )
+    })).filter(category => category.words.length > 0);
 
-    const displayed = useMemo(() => {
-        if (searching) {
-            // search always runs over every category
-            return categories
-                .map(category => ({
-                    ...category,
-                    words: category.words.filter(word =>
-                        [word.hebrew, word.taatik, word.arabic, word.english].some(t => matchesSearch(t, searchTerm))
-                    ),
-                }))
-                .filter(category => category.words.length > 0);
+    // פילטור על פי קטגוריה נבחרת
+    const categoryFilteredVocabulary = selectedCategory 
+        ? vocabulary.filter(category => category.category === selectedCategory)
+        : vocabulary;
+
+    // הצגת הנתונים הסופיים - אם יש חיפוש, להציג תוצאות חיפוש, אחרת להציג על פי קטגוריה
+    const displayedVocabulary = searchTerm ? filteredVocabulary : categoryFilteredVocabulary;
+
+    // סטטיסטיקות החיפוש
+    const filteredCategories = filteredVocabulary.length;
+    const filteredWords = filteredVocabulary.reduce((sum, category) => sum + category.words.length, 0);
+
+    const handleSearch = (term: string) => {
+        setSearchTerm(term);
+        // אם מתחילים לחפש, לנקות את הקטגוריה הנבחרת
+        if (term) {
+            setSelectedCategory(null);
         }
-        if (filter === ESSENTIAL) return categories.filter(c => c.essential);
-        if (filter !== ALL) return categories.filter(c => c.category === filter);
-        return categories;
-    }, [searching, searchTerm, filter]);
+    };
 
-    const foundWords = displayed.reduce((sum, c) => sum + c.words.length, 0);
+    const handleCategorySelect = (category: string | null) => {
+        setSelectedCategory(category);
+        // אם בוחרים קטגוריה, לנקות את החיפוש
+        if (category) {
+            setSearchTerm('');
+        }
+    };
 
-    const chips: { value: Filter; label: string }[] = [
-        { value: ALL, label: 'הכל' },
-        { value: ESSENTIAL, label: '★ חיוני בשטח' },
-        ...categories.map(c => ({ value: c.category, label: c.category })),
-    ];
+    // קבלת כל שמות הקטגוריות
+    const allCategories = vocabulary.map(item => item.category);
 
     return (
         <div className='Vocabulary'>
-            <div className="Vocabulary__intro">
+            <div className="Vocabulary-search">
                 <Title title="אוצר מילים" />
-                <p className="Vocabulary__lead">
-                    {totalWords} מילים ב־{categories.length} קטגוריות. <strong>השורה המודגשת היא מה שאומרים בקול.</strong>
-                </p>
-            </div>
-
-            {/* sticky toolbar: search stays reachable while scrolling the lists */}
-            <div className="Vocabulary__toolbar">
-                <SearchFilter
-                    value={searchTerm}
-                    onSearch={setSearchTerm}
-                    label="חיפוש מילה בעברית, תעתיק, ערבית או אנגלית"
-                    placeholder="חיפוש: עברית, תעתיק, ערבית או English"
+                
+                {/* חיפוש */}
+                <SearchFilter 
+                    onSearch={handleSearch}
+                    placeholder="חפש מילה בעברית, תעתיק, ערבית או אנגלית..."
                 />
-
-                {!searching && (
-                    <div className="Vocabulary__chips" role="group" aria-label="סינון לפי קטגוריה">
-                        {chips.map(chip => (
-                            <button
-                                key={chip.value}
-                                type="button"
-                                aria-pressed={filter === chip.value}
-                                className={`Vocabulary__chip ${chip.value === ESSENTIAL ? 'Vocabulary__chip--essential' : ''}`}
-                                onClick={() => setFilter(chip.value)}
-                            >
-                                {chip.label}
-                            </button>
-                        ))}
-                    </div>
-                )}
-
-                <div className="Vocabulary__status" role="status" aria-live="polite">
-                    {searching && (foundWords > 0
-                        ? <>נמצאו <strong>{foundWords}</strong> מילים ב־{displayed.length} קטגוריות</>
-                        : <>לא נמצאו מילים עבור "{searchTerm}"</>)}
+                
+                {/* הודעת תוצאות חיפוש */}
+                <div className="Vocabulary__live" role="status" aria-live="polite">
+                    {searchTerm && (
+                        <div className="Vocabulary__search-results">
+                            נמצאו {filteredWords} מילים ב־{filteredCategories} קטגוריות עבור "{searchTerm}"
+                        </div>
+                    )}
                 </div>
-            </div>
 
-            <div className="Vocabulary__content">
-                {displayed.map(categoryData => (
-                    <WordTable
-                        key={categoryData.category}
-                        category={categoryData.category}
-                        words={categoryData.words}
-                        essential={categoryData.essential}
-                        highlight={searching ? searchTerm : ''}
-                    />
-                ))}
-
-                {searching && displayed.length === 0 && (
-                    <div className="Vocabulary__no-results">
-                        <h2>לא נמצאו תוצאות</h2>
-                        <p>נסו לחפש בלי ניקוד, במילה קצרה יותר, או בשפה אחרת.</p>
+                {/* כפתורי קטגוריות - מוצגים רק כשאין חיפוש */}
+                {!searchTerm && (
+                    <div className="Vocabulary__categories">
+                        <div className="category-buttons" role="group" aria-label="סינון לפי קטגוריה">
+                            <button 
+                                type="button"
+                                aria-pressed={selectedCategory === null}
+                                className={`category-btn ${selectedCategory === null ? 'active' : ''}`}
+                                onClick={() => handleCategorySelect(null)}
+                            >
+                                הכל
+                            </button>
+                            {allCategories.map((category, index) => (
+                                <button 
+                                    key={index}
+                                    type="button"
+                                    aria-pressed={selectedCategory === category}
+                                    className={`category-btn ${selectedCategory === category ? 'active' : ''}`}
+                                    onClick={() => handleCategorySelect(category)}
+                                >
+                                    {category}
+                                </button>
+                            ))}
+                        </div>
+                        
+                        {/* הודעת קטגוריה נבחרת */}
+                        {selectedCategory && (
+                            <div className="Vocabulary__category-info">
+                                מציג קטגוריה: <strong>{selectedCategory}</strong>
+                            </div>
+                        )}
                     </div>
                 )}
+            </div>
+            
+            <div className="Vocabulary-tables">
+                {/* תוכן עיקרי */}
+                <div className="Vocabulary__content">
+                    {displayedVocabulary.map((categoryData, index) => (
+                        <WordTable 
+                            key={index}
+                            category={categoryData.category}
+                            words={categoryData.words}
+                        />
+                    ))}
+                    
+                    {searchTerm && filteredVocabulary.length === 0 && (
+                        <div className="Vocabulary__no-results">
+                            <h2>לא נמצאו תוצאות</h2>
+                            <p>נסה לחפש במילה אחרת או נקה את החיפוש</p>
+                        </div>
+                    )}
+                </div>
             </div>
         </div>
     )

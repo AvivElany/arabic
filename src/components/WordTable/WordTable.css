@@ -1,245 +1,364 @@
-/* ==========================================================================
-   טבלת מילים - עיצוב "כרטיס שטח"
-   זיתי-חאקי, ניגודיות גבוהה לקריאה באור שמש, התעתיק (מה שאומרים) הכי בולט.
-   מצב כהה נגזר אוטומטית (vite-plugins/postcssDarkTheme.ts).
-   ========================================================================== */
-
 .WordTable {
-    width: 100%;
-    max-width: 1100px;
-    margin: 0 auto 1.75rem;
-    direction: rtl;
-    background: #ffffff;
-    border: 1px solid #ddd6c3;
-    border-radius: 14px;
+    margin: 1rem auto;
+    background: #f6f3ea;
+    border-radius: 12px;
     overflow: hidden;
-    box-shadow: 0 2px 10px rgba(29, 34, 22, 0.08);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    border: 2px solid #f6f3ea;
+    width: 90vw;
+    max-width: 1200px;
+    display: block;
+    text-align: center;
 }
 
-/* ---------- כותרת הקטגוריה ---------- */
-.WordTable__header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-    flex-wrap: wrap;
-    padding: 0.85rem 1.25rem;
-    background: linear-gradient(135deg, #34421f 0%, #4b5d2c 100%);
-    color: #ffffff;
-    border-bottom: 3px solid #e3a72f;
+.WordTable__category {
+    background: #34421f;
+    padding: 0.8rem;
+    text-align: center;
 }
 
-.WordTable__title {
+.WordTable__category-title {
+    color: white;
     margin: 0;
-    font-family: "Heebo", "Assistant", sans-serif;
-    font-size: 1.3rem !important;
-    font-weight: 800;
-    letter-spacing: 0.01em;
-    color: #ffffff;
-}
-
-.WordTable__meta {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-}
-
-.WordTable__badge {
-    padding: 0.15rem 0.65rem;
-    border-radius: 999px;
-    background: #e3a72f;
-    color: #1d2216;
-    font-size: 0.8rem;
-    font-weight: 800;
-    white-space: nowrap;
-}
-
-.WordTable__count {
-    padding: 0.15rem 0.65rem;
-    border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.45);
-    color: #ffffff;
-    font-size: 0.8rem;
+    font-size: 1.2rem;
     font-weight: 600;
-    white-space: nowrap;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
 }
 
-/* ---------- הטבלה (מסכים רחבים) ---------- */
+.WordTable__container {
+    overflow-x: auto;
+    padding: 0.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    text-align: center;
+    box-sizing: border-box;
+}
+
 .WordTable__table {
     width: 100%;
+    max-width: 100%;
     border-collapse: collapse;
-    white-space: normal;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    direction: ltr;
+    margin: 0 auto;
     table-layout: fixed;
-    font-family: "Assistant", sans-serif;
 }
 
 .WordTable__table thead th {
-    padding: 0.6rem 1rem;
-    background: #f6f3ea;
-    color: #4a4f40;
-    font-size: 0.82rem;
-    font-weight: 700;
-    text-align: right;
-    border-bottom: 1px solid #ddd6c3;
+    background: #4b5d2c;
+    color: white;
+    padding: 10px 8px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 0.9rem;
+    border: none;
+    position: sticky;
+    top: 0;
+    z-index: 10;
 }
 
-.WordTable__th--hebrew { width: 24%; }
-.WordTable__th--taatik { width: 30%; }
-.WordTable__th--arabic { width: 24%; }
-.WordTable__th--english { width: 22%; text-align: left !important; }
+.WordTable__table thead th:first-child {
+    border-top-left-radius: 8px;
+}
+
+.WordTable__table thead th:last-child {
+    border-top-right-radius: 8px;
+}
 
 .WordTable__row {
-    border-bottom: 1px solid #ece7d9;
-}
-
-.WordTable__row:last-child {
-    border-bottom: none;
+    transition: all 0.3s ease;
 }
 
 .WordTable__row:nth-child(even) {
-    background: #fbfaf5;
+    background-color: #f6f3ea;
 }
 
 .WordTable__row:hover {
-    background: #f1f5e8;
+    background: #f6f3ea;
+    transform: scale(1.01);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
 .WordTable__cell {
-    padding: 0.7rem 1rem;
-    vertical-align: middle;
-    text-align: right;
+    padding: 8px 6px;
+    text-align: center;
+    border-bottom: 1px solid #ddd6c3;
+    font-size: 0.85rem;
+    transition: all 0.3s ease;
     word-break: break-word;
+    line-height: 1.4;
 }
 
 .WordTable__cell--hebrew {
-    color: #1d2216;
-    font-size: 1.05rem;
-    font-weight: 700;
+    font-weight: 600;
+    color: #24400f;
+    direction: rtl;
+    text-align: center;
 }
 
-/* מה שהלוחם אומר בקול: הכי גדול והכי בולט */
 .WordTable__cell--taatik {
-    color: #24400f;
-    font-size: 1.2rem;
-    font-weight: 800;
-    letter-spacing: 0.01em;
+    font-style: italic;
+    color: #34421f;
+    font-weight: 500;
+    direction: rtl;
+    text-align: center;
 }
 
 .WordTable__cell--arabic {
+    font-family: 'Traditional Arabic', Arial, sans-serif;
+    font-size: 1rem;
     color: #3b2f1d;
-    font-family: "Noto Naskh Arabic", "Segoe UI", Tahoma, sans-serif;
-    font-size: 1.3rem;
     font-weight: 600;
-    line-height: 1.6;
+    direction: rtl;
+    text-align: center;
 }
 
 .WordTable__cell--english {
-    color: #5a5f52;
-    font-size: 0.92rem;
-    text-align: left;
+    color: #3b2f1d;
+    font-weight: 500;
+    direction: ltr;
+    text-align: center;
 }
 
-/* התווית "אומרים:" מופיעה רק בכרטיסים במובייל */
-.WordTable__label {
-    display: none;
+/* אנימציה של הופעה */
+.WordTable {
+    animation: slideInFromBottom 0.8s ease-out;
 }
 
-/* הדגשת תוצאת חיפוש */
-.WordTable mark {
-    padding: 0 0.1em;
-    border-radius: 3px;
-    background: #ffe08a;
-    color: inherit;
+@keyframes slideInFromBottom {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
-/* ---------- מובייל: כל שורה = כרטיס שטח ---------- */
-@media (max-width: 640px) {
+/* רספונסיביות משופרת למובייל */
+@media (max-width: 650px) {
     .WordTable {
-        border-radius: 12px;
-        margin-bottom: 1.25rem;
+        margin: 0.8rem auto;
+        width: 100%;
+        max-width: 100%;
+        text-align: center;
+        box-sizing: border-box;
     }
-
-    .WordTable__header {
-        padding: 0.75rem 1rem;
+    
+    .WordTable__container {
+        padding: 0.2rem;
+        justify-content: center;
+        align-items: center;
+        overflow-x: auto;
+        box-sizing: border-box;
+        width: 100%;
     }
-
-    .WordTable__title {
-        font-size: 1.15rem !important;
+    
+    .WordTable__table {
+        margin: 0 auto;
+        width: 100%;
+        min-width: 280px;
+        table-layout: fixed;
+        font-size: 0.7rem;
     }
-
-    /* כותרות העמודות מוסתרות חזותית בלבד: קוראי מסך עדיין משייכים אותן לתאים */
-    .WordTable__table thead {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        overflow: hidden;
-        clip: rect(0, 0, 0, 0);
-        white-space: nowrap;
+    
+    .WordTable__table thead th {
+        padding: 4px 2px;
+        font-size: 0.7rem;
+        word-wrap: break-word;
+        white-space: normal;
+        width: 25%;
     }
-
-    .WordTable__table,
-    .WordTable__table tbody {
-        display: block;
+    
+    .WordTable__category-title {
+        font-size: 1rem;
+        padding: 0.5rem;
     }
-
-    .WordTable__row {
-        display: grid;
-        grid-template-columns: 1fr auto;
-        grid-template-areas:
-            "hebrew  arabic"
-            "taatik  taatik"
-            "english english";
-        gap: 0.15rem 0.75rem;
-        padding: 0.8rem 1rem;
-        border-bottom: 1px solid #ece7d9;
-    }
-
-    .WordTable__row:nth-child(even) {
-        background: #ffffff;
-    }
-
+    
     .WordTable__cell {
-        display: block;
-        padding: 0;
+        padding: 3px 1px;
+        font-size: 0.7rem;
+        word-wrap: break-word;
+        white-space: normal;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        width: 25%;
     }
+    
+    .WordTable__cell--arabic {
+        font-size: 0.8rem;
+    }
+    
+    .WordTable__row:hover {
+        transform: none; /* ביטול אפקט scale במובייל */
+    }
+}
 
-    .WordTable__cell--hebrew {
-        grid-area: hebrew;
-        align-self: center;
+@media (max-width: 480px) {
+    .WordTable {
+        margin: 0.5rem auto;
+        width: 100%;
+        border-radius: 8px;
+        box-sizing: border-box;
+    }
+    
+    .WordTable__container {
+        padding: 0.1rem;
+        overflow-x: auto;
+        width: 100%;
+        box-sizing: border-box;
+    }
+    
+    .WordTable__table {
+        width: 100%;
+        min-width: 260px;
+        table-layout: fixed;
+        font-size: 0.65rem;
+    }
+    
+    .WordTable__category {
+        padding: 0.4rem;
+    }
+    
+    .WordTable__category-title {
+        font-size: 0.9rem;
+    }
+    
+    .WordTable__table thead th {
+        padding: 3px 1px;
+        font-size: 0.65rem;
+        width: 25%;
+    }
+    
+    .WordTable__cell {
+        padding: 2px 1px;
+        font-size: 0.65rem;
+        line-height: 1.3;
+        word-wrap: break-word;
+        white-space: normal;
+        width: 25%;
+    }
+    
+    .WordTable__cell--arabic {
+        font-size: 0.7rem;
+    }
+    
+    /* שינוי מבנה הטבלה למובייל קטן */
+    .WordTable__table {
+        font-size: 0.65rem;
+    }
+}
+
+/* טאבלט - 651px עד 900px */
+@media (min-width: 651px) and (max-width: 900px) {
+    .WordTable {
+        margin: 1.2rem auto;
+        width: 98%;
+        border-radius: 14px;
+        text-align: center;
+    }
+    
+    .WordTable__container {
+        justify-content: center;
+        align-items: center;
+        padding: 0.6rem;
+        overflow-x: auto;
+    }
+    
+    .WordTable__table {
+        margin: 0 auto;
+        width: 100%;
+        table-layout: fixed;
+    }
+    
+    .WordTable__table thead th {
+        padding: 12px 10px;
+        font-size: 0.9rem;
+    }
+    
+    .WordTable__cell {
+        padding: 8px 6px;
+        font-size: 0.85rem;
+    }
+    
+    .WordTable__cell--arabic {
+        font-size: 0.95rem;
+    }
+}
+
+/* דסקטופ קטן - 901px עד 1200px */
+@media (min-width: 901px) and (max-width: 1200px) {
+    .WordTable {
+        margin: 1.5rem auto;
+        width: 96%;
+        border-radius: 16px;
+        text-align: center;
+    }
+    
+    .WordTable__container {
+        justify-content: center;
+        align-items: center;
+        padding: 1rem;
+        overflow-x: auto;
+    }
+    
+    .WordTable__table {
+        margin: 0 auto;
+        width: 100%;
+        table-layout: fixed;
+    }
+    
+    .WordTable__table thead th {
+        padding: 14px 12px;
         font-size: 1rem;
     }
-
+    
+    .WordTable__cell {
+        padding: 10px 8px;
+        font-size: 0.9rem;
+    }
+    
     .WordTable__cell--arabic {
-        grid-area: arabic;
-        align-self: center;
-        font-size: 1.25rem;
-        text-align: left;
+        font-size: 1.05rem;
     }
+}
 
-    .WordTable__cell--taatik {
-        grid-area: taatik;
-        margin-top: 0.2rem;
-        padding: 0.45rem 0.7rem;
-        border-right: 4px solid #e3a72f;
-        border-radius: 6px;
-        background: #f6f3ea;
-        font-size: 1.3rem;
+/* דסקטופ גדול - מעל 1200px */
+@media (min-width: 1201px) {
+    .WordTable {
+        margin: 2rem auto;
+        width: 94%;
+        border-radius: 18px;
+        text-align: center;
     }
-
-    .WordTable__label {
-        display: inline;
-        margin-left: 0.4rem;
-        color: #5a5f52;
-        font-size: 0.75rem;
-        font-weight: 600;
-        vertical-align: middle;
+    
+    .WordTable__container {
+        justify-content: center;
+        align-items: center;
+        padding: 1.2rem;
+        overflow-x: auto;
     }
-
-    .WordTable__cell--english {
-        grid-area: english;
-        font-size: 0.85rem;
-        text-align: right;
-        direction: ltr;
-        unicode-bidi: plaintext;
+    
+    .WordTable__table {
+        margin: 0 auto;
+        width: 100%;
+        table-layout: fixed;
+    }
+    
+    .WordTable__table thead th {
+        padding: 16px 14px;
+        font-size: 1.1rem;
+    }
+    
+    .WordTable__cell {
+        padding: 12px 10px;
+        font-size: 1rem;
+    }
+    
+    .WordTable__cell--arabic {
+        font-size: 1.15rem;
     }
 }

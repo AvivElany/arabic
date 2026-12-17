@@ -1,32 +1,32 @@
 :root {
     /* Enhanced Green Color Palette */
-    --input-color: #f8fffe;
-    --input-border: #c3e8d9;
-    --input-focus: #10b981;
-    --input-hover: #ecfdf5;
-    --label-color: #033c2c;
-    --button-color: #10b981;
-    --button-hover: #059624;
-    --button-active: #047810;
-    --contact-bg: linear-gradient(160deg, #d1fae5 0%, #60edab 50%, #6ee7b7 100%);
-    --form-bg: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 50%, #d1fae5 100%);
-    --shadow-light: rgba(16, 185, 129, 0.15);
-    --shadow-medium: rgba(16, 185, 129, 0.25);
-    --shadow-heavy: rgba(16, 185, 129, 0.35);
-    --text-primary: #064e3b;
-    --text-secondary: #065f46;
-    --text-tertiary: #047857;
+    --input-color: #fbfaf5;
+    --input-border: #ddd6c3;
+    --input-focus: #4b5d2c;
+    --input-hover: #f6f3ea;
+    --label-color: #1d2216;
+    --button-color: #4b5d2c;
+    --button-hover: #34421f;
+    --button-active: #34421f;
+    --contact-bg: #ffffff;
+    --form-bg: #f6f3ea;
+    --shadow-light: rgba(75, 93, 44, 0.15);
+    --shadow-medium: rgba(75, 93, 44, 0.25);
+    --shadow-heavy: rgba(75, 93, 44, 0.35);
+    --text-primary: #24400f;
+    --text-secondary: #34421f;
+    --text-tertiary: #34421f;
     --border-radius: 12px;
     --border-radius-lg: 20px;
-    --green-vibrant: #042218;
-    --green-deep: #059669;
-    --green-fresh: #16450c;
-    --green-light: #6ee7b7;
-    --green-pale: #a7f3d0;
-    --green-mint: #84cc16;
+    --green-vibrant: #1d2216;
+    --green-deep: #34421f;
+    --green-fresh: #24400f;
+    --green-light: #c9c1a8;
+    --green-pale: #ddd6c3;
+    --green-mint: #4b5d2c;
     --error-color: #dc2626;
-    --success-color: #10b981;
-    --success-bg: #d1fae5;
+    --success-color: #4b5d2c;
+    --success-bg: #f1f5e8;
     --warning-color: #f59e0b;
     --spacing-xs: 0.25rem;
     --spacing-sm: 0.5rem;
@@ -48,9 +48,10 @@
     border-radius: var(--border-radius-lg);
     width: 90%;
     max-width: 1200px;
-    font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    font-family: 'Assistant', 'Segoe UI', Arial, sans-serif;
     font-size: 1rem;
-    background: var(--contact-bg);
+    background: #ffffff;
+    border-radius: 16px;
     box-shadow: 
         0 8px 32px var(--shadow-medium), 
         0 2px 8px var(--shadow-light),
@@ -73,19 +74,16 @@
     left: 0;
     right: 0;
     height: 6px;
-    background: linear-gradient(90deg, var(--green-vibrant) 0%, var(--green-fresh) 50%, var(--green-light) 100%);
-    box-shadow: 0 2px 12px rgba(16, 185, 129, 0.4);
-    animation: rainbow-glow 3s ease-in-out infinite alternate;
+    background: #e3a72f;
 }
 
 @keyframes rainbow-glow {
-    0% { box-shadow: 0 2px 12px rgba(16, 185, 129, 0.4); }
-    50% { box-shadow: 0 2px 20px rgba(52, 211, 153, 0.5); }
-    100% { box-shadow: 0 2px 16px rgba(110, 231, 183, 0.4); }
+    0% { box-shadow: 0 2px 12px rgba(75, 93, 44, 0.4); }
+    50% { box-shadow: 0 2px 20px rgba(227, 167, 47, 0.5); }
+    100% { box-shadow: 0 2px 16px rgba(227, 167, 47, 0.4); }
 }
 
 .Contact:hover {
-    transform: translateY(-4px);
     box-shadow: 
         0 20px 60px var(--shadow-heavy), 
         0 8px 24px var(--shadow-medium),
@@ -109,8 +107,8 @@
 }
 
 @keyframes title-glow {
-    0% { filter: drop-shadow(0 0 5px rgba(16, 185, 129, 0.3)); }
-    100% { filter: drop-shadow(0 0 15px rgba(52, 211, 153, 0.5)); }
+    0% { filter: drop-shadow(0 0 5px rgba(75, 93, 44, 0.3)); }
+    100% { filter: drop-shadow(0 0 15px rgba(227, 167, 47, 0.5)); }
 }
 
 .Contact-title::after {
@@ -142,7 +140,7 @@
     text-align: center;
     font-size: 1.1rem;
     font-weight: 400;
-    color: var(--text-secondary);
+    color: #34421f;
     line-height: 1.6;
     margin-bottom: var(--spacing-xxl);
     padding: 0 var(--spacing-lg);
@@ -164,7 +162,7 @@
     width: 100%;
     max-width: 500px;
     padding: var(--spacing-xxl);
-    background: var(--form-bg);
+    background: #f6f3ea;
     border: 2px solid transparent;
     border-radius: var(--border-radius-lg);
     box-shadow: 
@@ -185,9 +183,9 @@
     right: 0;
     bottom: 0;
     background: linear-gradient(135deg, 
-        rgba(16, 185, 129, 0.08) 0%, 
-        rgba(52, 211, 153, 0.05) 50%, 
-        rgba(110, 231, 183, 0.08) 100%);
+        rgba(75, 93, 44, 0.08) 0%, 
+        rgba(227, 167, 47, 0.05) 50%, 
+        rgba(227, 167, 47, 0.08) 100%);
     z-index: -1;
     border-radius: var(--border-radius-lg);
 }
@@ -248,17 +246,17 @@
     box-sizing: border-box;
     position: relative;
     outline: none;
-    box-shadow: inset 0 2px 4px rgba(16, 185, 129, 0.05);
+    box-shadow: inset 0 2px 4px rgba(75, 93, 44, 0.05);
 }
 
 .Contact-form input:focus,
 .Contact-form textarea:focus {
     border-color: var(--green-vibrant);
-    background: linear-gradient(135deg, #f8fffe 0%, #ecfdf5 100%);
+    background: linear-gradient(135deg, #fbfaf5 0%, #f6f3ea 100%);
     box-shadow: 
-        0 0 0 4px rgba(16, 185, 129, 0.2), 
+        0 0 0 4px rgba(75, 93, 44, 0.2), 
         0 12px 35px var(--shadow-medium),
-        inset 0 2px 4px rgba(16, 185, 129, 0.1);
+        inset 0 2px 4px rgba(75, 93, 44, 0.1);
     transform: translateY(-3px) scale(1.02);
 }
 
@@ -281,13 +279,13 @@
     padding: var(--spacing-xxl);
     text-align: center;
     color: var(--success-color);
-    background: linear-gradient(135deg, #d1f2eb 0%, #a3e9d0 50%, #76d7c4 100%);
+    background: linear-gradient(135deg, #f1f5e8 0%, #ddd6c3 50%, #c9c1a8 100%);
     border: 3px solid var(--success-color);
     border-radius: var(--border-radius-lg);
     margin: var(--spacing-xl) 0;
     box-shadow: 
-        0 15px 50px rgba(0, 184, 148, 0.3),
-        0 5px 20px rgba(0, 184, 148, 0.2);
+        0 15px 50px rgba(75, 93, 44, 0.3),
+        0 5px 20px rgba(75, 93, 44, 0.2);
     position: relative;
     overflow: hidden;
     animation: successPulse 0.8s ease-out;
@@ -319,8 +317,8 @@
 }
 
 @keyframes success-glow {
-    0% { box-shadow: 0 0 10px rgba(16, 185, 129, 0.5); }
-    100% { box-shadow: 0 0 25px rgba(16, 185, 129, 0.8); }
+    0% { box-shadow: 0 0 10px rgba(75, 93, 44, 0.5); }
+    100% { box-shadow: 0 0 25px rgba(75, 93, 44, 0.8); }
 }
 
 .Contact-message::after {
@@ -336,7 +334,7 @@
     align-items: center;
     justify-content: center;
     font-size: 1.8rem;
-    box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4);
+    box-shadow: 0 8px 20px rgba(75, 93, 44, 0.4);
     animation: celebrate 1s ease-in-out infinite alternate;
 }
 
@@ -362,8 +360,8 @@
     position: relative;
     overflow: hidden;
     box-shadow: 
-        0 6px 20px rgba(16, 185, 129, 0.4),
-        0 2px 8px rgba(52, 211, 153, 0.2);
+        0 6px 20px rgba(75, 93, 44, 0.4),
+        0 2px 8px rgba(227, 167, 47, 0.2);
     text-transform: uppercase;
     background-size: 200% 200%;
     animation: gradient-shift 3s ease infinite;
@@ -390,8 +388,8 @@
     background: linear-gradient(135deg, var(--green-deep) 0%, var(--green-fresh) 50%, var(--green-mint) 100%);
     transform: translateY(-4px) scale(1.05);
     box-shadow: 
-        0 12px 35px rgba(16, 185, 129, 0.5),
-        0 6px 20px rgba(52, 211, 153, 0.3);
+        0 12px 35px rgba(75, 93, 44, 0.5),
+        0 6px 20px rgba(227, 167, 47, 0.3);
     background-size: 200% 200%;
 }
 
@@ -402,8 +400,8 @@
 .Contact-form button:active {
     transform: translateY(-2px) scale(1.02);
     box-shadow: 
-        0 8px 25px rgba(16, 185, 129, 0.4),
-        0 4px 15px rgba(52, 211, 153, 0.3);
+        0 8px 25px rgba(75, 93, 44, 0.4),
+        0 4px 15px rgba(227, 167, 47, 0.3);
 }
 
 .Contact-form-text {
@@ -561,8 +559,8 @@
 .Contact-form input[aria-invalid="false"]:focus,
 .Contact-form textarea[aria-invalid="false"]:focus {
     border-color: var(--green-vibrant);
-    background: linear-gradient(135deg, #f8fffe 0%, #ecfdf5 100%);
-    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
+    background: linear-gradient(135deg, #fbfaf5 0%, #f6f3ea 100%);
+    box-shadow: 0 0 0 4px rgba(75, 93, 44, 0.2);
 }
 
 /* Enhanced input focus effects */
@@ -1121,9 +1119,9 @@
     text-align: right;
     font-size: 0.95rem;
     line-height: 1.6;
-    color: #064e3b;
+    color: #24400f;
     background: rgba(255, 255, 255, 0.6);
-    border: 1px solid #a7d7c5;
+    border: 1px solid #ddd6c3;
     border-radius: 12px;
     padding: 0.9rem 1rem;
 }
@@ -1134,7 +1132,7 @@
 }
 
 .privacy-notice a {
-    color: #065f46;
+    color: #34421f;
     font-weight: 700;
     text-decoration: underline;
 }
@@ -1158,6 +1156,6 @@
     width: 1.25rem;
     height: 1.25rem;
     margin-top: 0.2rem;
-    accent-color: #10b981;
+    accent-color: #4b5d2c;
     cursor: pointer;
 }

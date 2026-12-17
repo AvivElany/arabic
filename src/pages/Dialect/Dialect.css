@@ -1,13 +1,13 @@
 .dialect-container {
-    background-color: #f3fcf4;
+    background-color: #fbfaf5;
     border-radius: 16px;
     padding: 2rem;
     direction: rtl;
     font-family: "Segoe UI", sans-serif;
     color: #333;
     line-height: 1.7;
-    border-top: #0d940b 3px solid;
-    border-bottom: #0d940b 3px solid;
+    border-top: #34421f 3px solid;
+    border-bottom: #34421f 3px solid;
     max-width: 1200px;
     width: 100%;
     margin: 20px auto;
@@ -16,7 +16,7 @@
 
 .dialect-container .dialect-title {
     font-size: 2.5rem;
-    color: #0b5394;
+    color: #24400f;
     margin-bottom: 1rem;
     text-align: center;
     line-height: 1.3;
@@ -29,7 +29,7 @@
 .dialect-container h3 {
     font-size: 1.6rem;
     margin-top: 2rem;
-    color: #2a62bf;
+    color: #34421f;
     line-height: 1.4;
 }
 
@@ -65,8 +65,8 @@
 }
 
 .dialect-container table th {
-    background-color: #e7f0fc;
-    color: #0b5394;
+    background-color: #f6f3ea;
+    color: #24400f;
     font-weight: bold;
 }
 

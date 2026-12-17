@@ -1,225 +1,37 @@
-
-:root {
-    /* Clean Green Theme for Titles */
-    --title-primary-green: #065f46;
-    --title-secondary-green: #047857;
-    --title-accent-green: #10b981;
-    --title-light-green: #34d399;
-    --title-shadow: rgba(6, 95, 70, 0.15);
-    --title-glow: rgba(16, 185, 129, 0.3);
-}
-
+/* כותרת עמוד - עיצוב שטח */
 .Title {
     display: flex;
-    justify-content: center;
+    flex-direction: column;
     align-items: center;
-    margin: 50px 0;
-    direction: rtl;
-    position: relative;
-}
-
-.title-container {
+    gap: 0.6rem;
+    margin: 1.75rem auto 1.25rem;
+    padding: 0 1rem;
     text-align: center;
-    position: relative;
-    padding: 0;
-}
-
-.title-accent {
-    width: 60px;
-    height: 3px;
-    background: linear-gradient(90deg, 
-        var(--title-accent-green) 0%, 
-        var(--title-light-green) 100%);
-    margin: 0 auto 25px auto;
-    border-radius: 2px;
-    transition: all 0.3s ease;
 }
 
 .title-text {
-    font-family: "Heebo", sans-serif;
-    font-weight: 700;
-    color: var(--title-primary-green);
-    text-align: center;
-    font-size: clamp(2.5rem, 5vw, 4rem);
-    line-height: 1.1;
     margin: 0;
-    letter-spacing: -0.5px;
-    position: relative;
-    transition: all 0.3s ease;
+    color: #1d2216;
+    font-family: 'Heebo', sans-serif;
+    font-size: 2.5rem !important;
+    font-weight: 900;
+    line-height: 1.15;
 }
 
 .title-underline {
-    width: 80px;
-    height: 2px;
-    background: var(--title-accent-green);
-    margin: 25px auto 0 auto;
-    border-radius: 1px;
-    transition: all 0.3s ease;
+    display: block;
+    width: 64px;
+    height: 5px;
+    border-radius: 3px;
+    background: #e3a72f;
 }
 
-/* Clean hover effects */
-.title-container:hover .title-text {
-    color: var(--title-secondary-green);
-    transform: translateY(-2px);
-}
-
-.title-container:hover .title-accent {
-    width: 80px;
-    background: linear-gradient(90deg, 
-        var(--title-secondary-green) 0%, 
-        var(--title-accent-green) 100%);
-}
-
-.title-container:hover .title-underline {
-    width: 100px;
-    background: var(--title-secondary-green);
-}
-
-/* Responsive Design */
-@media (max-width: 768px) {
+@media (max-width: 650px) {
     .Title {
-        margin: 40px 0;
+        margin: 1.1rem auto 0.9rem;
     }
-    
-    .title-accent {
-        width: 50px;
-        margin-bottom: 20px;
-    }
-    
-    .title-text {
-        font-size: clamp(2rem, 6vw, 3rem);
-        letter-spacing: -0.3px;
-    }
-    
-    .title-underline {
-        width: 60px;
-        margin-top: 20px;
-    }
-    
-    .title-container:hover .title-accent {
-        width: 65px;
-    }
-    
-    .title-container:hover .title-underline {
-        width: 80px;
-    }
-}
 
-@media (max-width: 480px) {
-    .Title {
-        margin: 30px 0;
-    }
-    
-    .title-accent {
-        width: 40px;
-        margin-bottom: 15px;
-    }
-    
     .title-text {
-        font-size: clamp(1.8rem, 7vw, 2.5rem);
-        letter-spacing: -0.2px;
-    }
-    
-    .title-underline {
-        width: 50px;
-        margin-top: 15px;
-    }
-    
-    .title-container:hover .title-accent {
-        width: 55px;
-    }
-    
-    .title-container:hover .title-underline {
-        width: 70px;
-    }
-}
-
-/* Extra small screens */
-@media (max-width: 320px) {
-    .Title {
-        margin: 25px 0;
-    }
-    
-    .title-accent {
-        width: 35px;
-        margin-bottom: 12px;
-    }
-    
-    .title-text {
-        font-size: clamp(1.5rem, 8vw, 2rem);
-    }
-    
-    .title-underline {
-        width: 40px;
-        margin-top: 12px;
-    }
-}
-
-/* טאבלט - 651px עד 900px */
-@media (min-width: 651px) and (max-width: 900px) {
-    .Title {
-        margin: 35px 0;
-    }
-    
-    .title-accent {
-        width: 70px;
-        height: 3.5px;
-        margin-bottom: 20px;
-    }
-    
-    .title-text {
-        font-size: clamp(1.8rem, 6vw, 2.2rem);
-        letter-spacing: 0.3px;
-    }
-    
-    .title-underline {
-        width: 50px;
-        margin-top: 15px;
-    }
-}
-
-/* דסקטופ קטן - 901px עד 1200px */
-@media (min-width: 901px) and (max-width: 1200px) {
-    .Title {
-        margin: 45px 0;
-    }
-    
-    .title-accent {
-        width: 80px;
-        height: 4px;
-        margin-bottom: 25px;
-    }
-    
-    .title-text {
-        font-size: clamp(2.2rem, 5vw, 2.6rem);
-        letter-spacing: 0.5px;
-    }
-    
-    .title-underline {
-        width: 60px;
-        margin-top: 18px;
-    }
-}
-
-/* דסקטופ גדול - מעל 1200px */
-@media (min-width: 1201px) {
-    .Title {
-        margin: 60px 0;
-    }
-    
-    .title-accent {
-        width: 90px;
-        height: 4px;
-        margin-bottom: 30px;
-    }
-    
-    .title-text {
-        font-size: clamp(2.5rem, 4vw, 3rem);
-        letter-spacing: 0.8px;
-    }
-    
-    .title-underline {
-        width: 70px;
-        margin-top: 20px;
+        font-size: 1.9rem !important;
     }
 }

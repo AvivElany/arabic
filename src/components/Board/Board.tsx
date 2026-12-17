@@ -11,14 +11,16 @@ export interface ISentenceData {
 
 interface IBoardProps {
     data: ISentenceData[];
+    /** label for screen readers, e.g. the routine's name */
+    label?: string;
 }
 
 export default function Board(props: IBoardProps) {
 
     return (
-        <div className='Board'>
+        <ul className='Board' aria-label={props.label}>
             {props.data.map((item, index) => (
-                <div key={index} className='board-item'>
+                <li key={`${item.hebrew}-${index}`} className='board-item'>
                     <Sentence
                         hebrew={item.hebrew}
                         taatik={item.taatik}
@@ -26,8 +28,8 @@ export default function Board(props: IBoardProps) {
                         english={item.english}
                         notice={item.notice}
                     />
-                </div>
+                </li>
             ))}
-        </div>
+        </ul>
     )
 }

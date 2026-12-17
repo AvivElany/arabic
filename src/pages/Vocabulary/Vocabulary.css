@@ -1,137 +1,315 @@
-/* עמוד אוצר מילים - עיצוב שטח (זיתי / חול) */
-
 .Vocabulary {
-    direction: rtl;
     min-height: 100vh;
-    padding: 1rem 1rem 2rem;
-    background: #f3f0e6;
-    color: #1d2216;
-    font-family: "Assistant", sans-serif;
+    color: #999;
+    margin: 0;
+    font-size: 1rem;
 }
 
-.Vocabulary__intro {
+/* עיצוב כפתורי הקטגוריות */
+.Vocabulary__categories {
+    margin: 2rem 0;
     text-align: center;
 }
 
-.Vocabulary__lead {
-    max-width: 640px;
-    margin: 0.75rem auto 1.25rem;
-    color: #4a4f40;
-    font-size: 1.05rem !important;
-}
-
-.Vocabulary__lead strong {
-    color: #24400f;
-}
-
-/* ---------- סרגל חיפוש וסינון דביק ---------- */
-.Vocabulary__toolbar {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    margin: 0 -1rem 1.5rem;
-    padding: 0.75rem 1rem 0.5rem;
-    background: rgba(243, 240, 230, 0.96);
-    border-bottom: 1px solid #ddd6c3;
-    backdrop-filter: blur(8px);
-}
-
-/* single row that scrolls sideways, so the sticky bar stays short */
-.Vocabulary__chips {
+.category-buttons {
     display: flex;
-    flex-wrap: nowrap;
-    gap: 0.5rem;
-    max-width: 1100px;
-    margin: 0.75rem auto 0;
-    padding-bottom: 0.4rem;
-    overflow-x: auto;
-    scrollbar-width: thin;
-    -webkit-overflow-scrolling: touch;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 1rem;
 }
 
-.Vocabulary__chip {
-    flex: 0 0 auto;
-}
-
-.Vocabulary__chip {
-    min-height: 40px;
-    padding: 0.35rem 0.95rem;
-    border: 1.5px solid #c9c1a8;
-    border-radius: 999px;
+.category-btn {
     background: #ffffff;
-    color: #2f3527;
-    font-family: inherit;
-    font-size: 0.92rem;
+    border: 2px solid rgba(75, 93, 44, 0.3);
+    color: #333;
+    padding: 12px 20px;
+    border-radius: 25px;
     font-weight: 600;
-    white-space: nowrap;
+    font-size: 0.9rem;
     cursor: pointer;
-    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+    min-width: 120px;
 }
 
-.Vocabulary__chip:hover {
-    border-color: #4b5d2c;
+.category-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(75, 93, 44, 0.1), transparent);
+    transition: left 0.5s ease;
+}
+
+.category-btn:hover::before {
+    left: 100%;
+}
+
+.category-btn:hover {
     background: #f1f5e8;
+    border-color: rgba(75, 93, 44, 0.6);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(75, 93, 44, 0.2);
 }
 
-.Vocabulary__chip--essential {
-    border-color: #e3a72f;
-    background: #fff6df;
-    color: #5c3d00;
-}
-
-.Vocabulary__chip[aria-pressed="true"] {
-    border-color: #34421f;
+.category-btn.active {
     background: #34421f;
-    color: #ffffff;
+    border-color: #4b5d2c;
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(75, 93, 44, 0.4);
 }
 
-.Vocabulary__status {
-    min-height: 1.6rem;
-    margin-top: 0.5rem;
+.category-btn.active::before {
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+}
+
+.Vocabulary__category-info {
     text-align: center;
+    background: #f6f3ea;
     color: #34421f;
-    font-size: 0.95rem;
-    font-weight: 600;
+    padding: 0.8rem 1.5rem;
+    border-radius: 15px;
+    margin: 1rem auto;
+    max-width: 400px;
+    font-weight: 500;
+    border: 1px solid rgba(75, 93, 44, 0.2);
+    backdrop-filter: blur(5px);
 }
 
-/* ---------- תוכן ---------- */
+/* אנימציות כלליות */
+.Vocabulary {
+    animation: fadeIn 1s ease-out;
+    background: #f3f0e6;
+    padding: 1rem;
+    direction: rtl;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: 1rem;
+}
+
 .Vocabulary__content {
-    max-width: 1100px;
+    max-width: 1200px;
     margin: 0 auto;
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    align-items: center;
+}
+
+.Vocabulary-tables {
+    width: 90vw;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.Vocabulary__search-results {
+    text-align: center;
+    background: #34421f;
+    color: white;
+    padding: 0.8rem 1.5rem;
+    border-radius: 20px;
+    margin: 1rem auto 2rem auto;
+    max-width: 90%;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    animation: slideInFromTop 0.5s ease-out;
+    font-size: 0.9rem;
 }
 
 .Vocabulary__no-results {
-    max-width: 520px;
-    margin: 2rem auto;
-    padding: 2rem 1rem;
     text-align: center;
     background: #ffffff;
-    border: 1px solid #ddd6c3;
-    border-radius: 14px;
+    border: 2px solid #ddd6c3;
+    border-radius: 12px;
+    padding: 2rem 1rem;
+    margin: 2rem auto;
+    max-width: 90%;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
 }
 
 .Vocabulary__no-results h2 {
-    margin-bottom: 0.5rem;
-    color: #34421f;
-    font-size: 1.3rem !important;
+    color: #666;
+    margin: 0 0 1rem 0;
+    font-size: 1.3rem;
 }
 
 .Vocabulary__no-results p {
-    color: #4a4f40;
+    color: #888;
+    margin: 0;
+    font-size: 1rem;
 }
 
-/* ---------- טלפונים: הצ'יפים בשורה אחת נגללת ---------- */
-@media (max-width: 640px) {
+/* אנימציות כלליות */
+.Vocabulary {
+    animation: fadeIn 1s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideInFromTop {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* רספונסיביות מוכללת */
+
+/* עיצוב מיוחד לגלילה חלקה */
+.Vocabulary {
+    scroll-behavior: smooth;
+}
+
+/* אפקט של צללים עדינים */
+.Vocabulary::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 20% 20%, rgba(52, 66, 31, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(25, 118, 210, 0.05) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* מובייל - עד 650px */
+@media (max-width: 650px) {
     .Vocabulary {
-        padding: 0.75rem 0.5rem 2rem;
+        font-size: 0.9rem;
+        padding: 0 10px;
     }
-
-    .Vocabulary__toolbar {
-        margin: 0 -0.5rem 1rem;
-        padding: 0.6rem 0.5rem 0.4rem;
+    
+    .Vocabulary__content {
+        align-items: center;
+        width: 100%;
     }
+    
+    .Vocabulary-tables {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .Vocabulary__categories {
+        margin: 1rem 0;
+    }
+    
+    .category-buttons {
+        gap: 8px;
+        margin-bottom: 0.8rem;
+        justify-content: center;
+    }
+    
+    .category-btn {
+        padding: 8px 12px;
+        font-size: 0.8rem;
+        min-width: 80px;
+        border-radius: 20px;
+    }
+}
 
-    .Vocabulary__lead {
-        font-size: 0.95rem !important;
+/* טאבלט - 651px עד 900px */
+@media (min-width: 651px) and (max-width: 900px) {
+    .Vocabulary {
+        font-size: 0.95rem;
+        padding: 0 20px;
+    }
+    
+    .Vocabulary__content {
+        align-items: center;
+        width: 100%;
+    }
+    
+    .Vocabulary-tables {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .Vocabulary__categories {
+        margin: 1.5rem 0;
+    }
+    
+    .category-buttons {
+        gap: 10px;
+        margin-bottom: 0.9rem;
+        justify-content: center;
+    }
+    
+    .category-btn {
+        padding: 10px 16px;
+        font-size: 0.85rem;
+        min-width: 100px;
+        border-radius: 22px;
+    }
+}
+
+/* דסקטופ קטן - 901px עד 1200px */
+@media (min-width: 901px) and (max-width: 1200px) {
+    .Vocabulary {
+        padding: 0 30px;
+        max-width: 90%;
+        margin: 0 auto;
+    }
+    
+    .Vocabulary__content {
+        align-items: center;
+        width: 100%;
+    }
+    
+    .Vocabulary-tables {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .category-btn {
+        padding: 12px 18px;
+        font-size: 0.9rem;
+        min-width: 110px;
+    }
+}
+
+/* דסקטופ גדול - מעל 1200px */
+@media (min-width: 1201px) {
+    .Vocabulary {
+        padding: 0 40px;
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+    
+    .Vocabulary__content {
+        align-items: center;
+        width: 100%;
+    }
+    
+    .Vocabulary-tables {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .category-btn {
+        padding: 14px 22px;
+        font-size: 1rem;
+        min-width: 130px;
     }
 }

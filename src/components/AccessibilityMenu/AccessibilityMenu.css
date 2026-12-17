@@ -1,8 +1,8 @@
-/* The panel is dark in both themes, to match the navbar it opens from */
+/* The panel is dark in both themes; it opens under the top bar */
 .a11y-panel {
     position: fixed;
     left: 1rem;
-    bottom: calc(80px + 0.75rem);
+    top: 4.6rem;
     z-index: 1100;
     width: min(320px, calc(100vw - 2rem));
     max-height: calc(100vh - 120px);
@@ -13,7 +13,7 @@
     border-radius: 16px;
     background: #1d2023;
     color: #f1f3f4;
-    border: 1px solid rgba(76, 175, 80, 0.45);
+    border: 1px solid #e3a72f;
     box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
     font-size: 1rem;
 }
@@ -174,6 +174,7 @@ button[aria-pressed="true"] .a11y-switch::after {
         left: 0.5rem;
         right: 0.5rem;
         width: auto;
-        bottom: calc(70px + 0.5rem);
+        top: 4rem;
+        max-height: calc(100vh - 4.5rem - var(--tabbar-h));
     }
 }

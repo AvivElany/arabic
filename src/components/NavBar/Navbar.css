@@ -1,616 +1,118 @@
-.main-symbol {
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    border: 2px solid rgba(255, 255, 255, 0.2);
-    transition: all 0.3s ease;
-    object-fit: cover;
+/* ==========================================================================
+   ניווט - עיצוב שטח
+   מחשב: סרגל עליון דביק. טלפון: סרגל עליון קומפקטי + סרגל לשוניות תחתון.
+   ========================================================================== */
+
+:root {
+    /* height of whatever stays stuck at the top (used by sticky toolbars) */
+    --sticky-top: 68px;
+    --tabbar-h: 0px;
 }
 
-.main-symbol:hover {
-    border-color: rgba(76, 175, 80, 0.6);
-    transform: scale(1.05);
-    box-shadow: 0 0 20px rgba(76, 175, 80, 0.3);
-}
-
-.navbar-brand {
-    display: flex;
-    align-items: center;
-    text-decoration: none;
-    transition: all 0.3s ease;
-    padding: 0.5rem 0;
-}
-
-.nav-name {
-    color: #fff;
-    margin-left: 12px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 8px 16px;
-    backdrop-filter: blur(10px);
-    font-weight: 600;
-    letter-spacing: 0.5px;
-    font-size: 1.2rem;
-    transform: translateY(10%);
-}
-
-.container-fluid {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0.75rem 1.5rem;
-}
-
-.dark-light-mode-button {
-    border: none;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
-    height: 44px;
-    width: 44px;
-    border-radius: 12px;
-    transition: all 0.3s ease;
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.dark-light-mode-button:hover {
-    background: linear-gradient(135deg, rgba(76, 175, 80, 0.2) 0%, rgba(76, 175, 80, 0.1) 100%);
-    transform: translateY(-2px);
-    box-shadow: 0 4px 15px rgba(76, 175, 80, 0.2);
-}
-
-/* עיצוב הניווט התחתון */
-.bottom-navbar {
-    position: fixed !important;
-    bottom: 0 !important;
-    top: unset !important;
-    left: 0 !important;
-    right: 0 !important;
-    z-index: 1030 !important;
-    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #1a1a1a 100%) !important;
-    backdrop-filter: blur(20px);
-    border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
-    border-bottom: none !important;
-    box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.4) !important;
-}
-
-.bottom-navbar::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 2px;
-    background: linear-gradient(90deg, transparent 0%, rgba(76, 175, 80, 0.6) 30%, rgba(76, 175, 80, 0.8) 50%, rgba(76, 175, 80, 0.6) 70%, transparent 100%);
-}
-
-/* כפתור המבורגר מעוצב */
-.navbar-toggler {
-    border: none;
-    padding: 8px 10px;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
-    border-radius: 12px;
-    transition: all 0.3s ease;
-    backdrop-filter: blur(10px);
-    position: relative;
-    overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    min-width: 44px;
-    min-height: 44px;
-    font-size: 1.2rem;
-    transition: all 0.6s ease;
-}
-
-.navbar-toggler::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-    transition: left 0.5s ease;
-}
-
-.navbar-toggler:hover::before {
-    left: 100%;
-}
-
-.navbar-toggler:hover {
-    background: linear-gradient(135deg, rgba(76, 175, 80, 0.2) 0%, rgba(76, 175, 80, 0.1) 100%);
-    transform: scale(1.05);
-    box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
-    border-color: rgba(76, 175, 80, 0.3);
-}
-
-.navbar-toggler:focus {
-    box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.3);
-}
-
-.navbar-toggler-icon {
-    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.9%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2.5' d='m4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
-    transition: all 0.6s ease;
-    transform: rotate(0deg);
-}
-
-.navbar-toggler[aria-expanded="true"] .navbar-toggler-icon {
-    transform: rotate(90deg);
-    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%2876, 175, 80, 0.9%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2.5' d='m6 6l18 18M6 24l18-18'/%3e%3c/svg%3e");
-}
-
-/* תפריט נפתח מעוצב */
-.bottom-navbar .navbar-collapse {
-    position: absolute;
-    bottom: 100%;
-    left: 0;
-    right: 0;
-    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #1a1a1a 100%);
-    border-radius: 20px 20px 0 0;
-    backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-bottom: none;
-    box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.4);
-    margin-bottom: -1px;
-    overflow: hidden;
-    transform: translateY(100%);
-    opacity: 0;
-    visibility: hidden;
-    transition: all 0.6s ease;
-}
-
-.bottom-navbar .navbar-collapse.show {
-    transform: translateY(0);
-    opacity: 1;
-    visibility: visible;
-    transition: all 0.6s ease;
-}
-
-.bottom-navbar .navbar-collapse::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 2px;
-    background: linear-gradient(90deg, transparent 0%, rgba(76, 175, 80, 0.6) 30%, rgba(76, 175, 80, 0.8) 50%, rgba(76, 175, 80, 0.6) 70%, transparent 100%);
-}
-
-.navbar-nav {
-    padding: 1rem 0;
-}
-
-/* קישורי ניווט מעוצבים */
-.bottom-navbar .nav-link {
-    color: rgba(255, 255, 255, 0.9);
-    padding: 12px 20px;
-    text-align: right;
-    font-weight: 500;
-    border-radius: 12px;
-    margin: 4px 12px;
-    transition: all 0.3s ease;
-    position: relative;
-    overflow: hidden;
-    backdrop-filter: blur(10px);
-    font-size: 0.95rem;
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 8px;
-}
-
-.nav-icon {
-    font-size: 1.1rem;
-    transition: all 0.3s ease;
-    flex-shrink: 0;
-}
-
-.bottom-navbar .nav-link:hover .nav-icon {
-    transform: scale(1.2);
-    color: rgba(76, 175, 80, 0.9);
-}
-
-.bottom-navbar .nav-link::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(76, 175, 80, 0.1), transparent);
-    transition: left 0.5s ease;
-}
-
-.bottom-navbar .nav-link:hover::before {
-    left: 100%;
-}
-
-.bottom-navbar .nav-link:hover {
-    color: #fff;
-    background: linear-gradient(135deg, rgba(76, 175, 80, 0.2) 0%, rgba(76, 175, 80, 0.1) 100%);
-    transform: translateX(-5px);
-    box-shadow: 0 4px 15px rgba(76, 175, 80, 0.2);
-    border-right: 3px solid rgba(76, 175, 80, 0.6);
-}
-
-/* עמוד בית מיוחד */
-.bottom-navbar .nav-link.active {
-    color: #fff !important;
-    font-weight: 700;
-    background: linear-gradient(135deg, #2c3629 0%, #4caf50 50%, #2c3629 100%) !important;
-    border-radius: 12px;
-    border-right: 3px solid #4caf50;
-    box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
-}
-
-.bottom-navbar .nav-link.active .nav-icon {
-    color: #fff !important;
-    font-size: 1.2rem;
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
-}
-
-.bottom-navbar .nav-link.active:hover .nav-icon {
-    color: #fff !important;
-    transform: scale(1.3);
-    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.6));
-}
-
-/* אנימציות */
-@keyframes slideInFromBottom {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.nav-item {
-    opacity: 0;
-    transform: translateY(20px);
-    transition: all 0.6s ease;
-}
-
-.bottom-navbar .navbar-collapse.show .nav-item {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-.bottom-navbar .navbar-collapse.show .nav-item:nth-child(1) { transition-delay: 0.1s; }
-.bottom-navbar .navbar-collapse.show .nav-item:nth-child(2) { transition-delay: 0.2s; }
-.bottom-navbar .navbar-collapse.show .nav-item:nth-child(3) { transition-delay: 0.3s; }
-.bottom-navbar .navbar-collapse.show .nav-item:nth-child(4) { transition-delay: 0.4s; }
-.bottom-navbar .navbar-collapse.show .nav-item:nth-child(5) { transition-delay: 0.5s; }
-.bottom-navbar .navbar-collapse.show .nav-item:nth-child(6) { transition-delay: 0.6s; }
-.bottom-navbar .navbar-collapse.show .nav-item:nth-child(7) { transition-delay: 0.7s; }
-.bottom-navbar .navbar-collapse.show .nav-item:nth-child(8) { transition-delay: 0.8s; }
-
-/* רספונסיביות למסכים קטנים */
 @media (max-width: 991.98px) {
-    .bottom-navbar .navbar-collapse {
-        position: relative;
-        bottom: auto;
-        background-color: transparent;
-        box-shadow: none;
-        border-radius: 0;
-        margin-bottom: 0;
-    }
-    
-    .bottom-navbar .dropdown-menu {
-        position: static;
-        transform: none;
-        margin-bottom: 0;
+    :root {
+        --sticky-top: 0px;
+        --tabbar-h: 64px;
     }
 }
 
-/* התאמה למסכים קטנים מ-768px */
-@media (max-width: 768px) {
-    .container-fluid {
-        padding: 0.5rem 1rem;
-    }
-    
-    .nav-name {
-        font-size: 1.1rem;
-        padding: 6px 12px;
-        margin-left: 8px;
-    }
-    
-    .main-symbol {
-        width: 38px;
-        height: 38px;
-    }
-    
-    .navbar-toggler {
-        padding: 6px 8px;
-        min-width: 40px;
-        min-height: 40px;
-        font-size: 1.1rem;
-    }
+/* ---------- Top bar ---------- */
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    direction: rtl;
+    background: #34421f;
+    color: #ffffff;
+    border-bottom: 3px solid #e3a72f;
 }
 
-/* התאמה למסכים קטנים מ-480px */
-@media (max-width: 480px) {
-    .container-fluid {
-        padding: 0.4rem 0.8rem;
-    }
-    
-    .nav-name {
-        font-size: 1rem;
-        padding: 5px 10px;
-        margin-left: 6px;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-    }
-    
-    .main-symbol {
-        width: 36px;
-        height: 36px;
-    }
-    
-    .navbar-toggler {
-        padding: 5px 7px;
-        min-width: 38px;
-        min-height: 38px;
-        font-size: 1rem;
-    }
-    
-    .bottom-navbar .nav-link {
-        padding: 10px 16px;
-        font-size: 0.9rem;
-        margin: 3px 8px;
-        gap: 6px;
-    }
-    
-    .nav-icon {
-        font-size: 1rem;
-    }
+.topbar__inner {
+    max-width: 1360px;
+    min-height: 65px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
 }
 
-/* התאמה למסכים קטנים מ-430px */
-@media (max-width: 430px) {
-    .container-fluid {
-        padding: 0.3rem 0.6rem;
-        flex-wrap: nowrap;
-    }
-    
-    .nav-name {
-        font-size: 0.95rem;
-        padding: 4px 8px;
-        margin-left: 5px;
-    }
-    
-    .main-symbol {
-        width: 34px;
-        height: 34px;
-    }
-    
-    .navbar-toggler {
-        padding: 4px 6px;
-        min-width: 36px;
-        min-height: 36px;
-        font-size: 0.95rem;
-    }
-    
-    .bottom-navbar .nav-link {
-        padding: 8px 14px;
-        font-size: 0.85rem;
-        margin: 2px 6px;
-        gap: 5px;
-    }
-    
-    .nav-icon {
-        font-size: 0.95rem;
-    }
+.topbar__brand {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    flex: none;
+    color: #ffffff;
+    text-decoration: none;
 }
 
-/* התאמה למסכים קטנים מ-350px */
-@media (max-width: 350px) {
-    .container-fluid {
-        padding: 0.25rem 0.5rem;
-    }
-    
-    .nav-name {
-        font-size: 0.9rem;
-        padding: 3px 6px;
-        margin-left: 4px;
-    }
-    
-    .main-symbol {
-        width: 32px;
-        height: 32px;
-    }
-    
-    .navbar-toggler {
-        padding: 3px 5px;
-        min-width: 34px;
-        min-height: 34px;
-        font-size: 0.9rem;
-    }
-    
-    .bottom-navbar .nav-link {
-        padding: 6px 12px;
-        font-size: 0.8rem;
-        margin: 2px 4px;
-        gap: 4px;
-    }
-    
-    .nav-icon {
-        font-size: 0.9rem;
-    }
-    
-    .bottom-navbar {
-        padding: 0.2rem 0;
-    }
+.topbar__brand:hover {
+    color: #ffffff;
 }
 
-/* אפקטים נוספים */
-.navbar-brand,
-.navbar-toggler,
-.bottom-navbar .nav-link {
-    will-change: transform;
+.topbar__logo {
+    border: 2px solid rgba(255, 255, 255, 0.2);
 }
 
-.nav-name {
-    position: relative;
-    overflow: hidden;
+.topbar__name {
+    display: flex;
+    flex-direction: column;
+    font-family: 'Heebo', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 800;
+    line-height: 1.15;
 }
 
-
-.navbar-brand:hover .nav-name::before {
-    left: 100%;
+.topbar__unit {
+    font-family: 'Assistant', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #e6e9dc;
 }
 
-/* עיצוב למסכים גדולים */
-@media (min-width: 992px) {
-    .navbar-toggler {
-        display: none !important;
-    }
-    
-    .bottom-navbar .navbar-collapse {
-        display: flex !important;
-        position: static;
-        background: transparent;
-        box-shadow: none;
-        border-radius: 0;
-        margin-bottom: 0;
-        transform: none !important;
-        opacity: 1 !important;
-        visibility: visible !important;
-        border: none;
-        overflow: visible;
-    }
-    
-    .navbar-nav {
-        display: flex !important;
-        flex-direction: row;
-        gap: 0.5rem;
-        padding: 0;
-        margin-left: auto;
-    }
-    
-    .nav-item {
-        opacity: 1 !important;
-        transform: translateY(0) !important;
-        animation: none !important;
-        transition-delay: 0s !important;
-    }
-    
-    .bottom-navbar .nav-link {
-        padding: 8px 12px;
-        margin: 0 4px;
-        border-radius: 8px;
-        font-size: 0.9rem;
-        background: none;
-        border: none;
-    }
-    
-    .bottom-navbar .nav-link:hover {
-        background: linear-gradient(135deg, rgba(76, 175, 80, 0.2) 0%, rgba(76, 175, 80, 0.1) 100%);
-        transform: translateY(-2px);
-    }
+.topbar__nav {
+    flex: 1;
+    min-width: 0;
 }
 
-/* מובייל - עד 650px */
-@media (max-width: 650px) {
-    .container-fluid {
-        padding: 0.5rem 1rem;
-    }
-    
-    .main-symbol {
-        width: 35px;
-        height: 35px;
-    }
-    
-    .nav-name {
-        font-size: 1rem;
-        margin-left: 8px;
-        padding: 6px 12px;
-    }
-    
-    .dark-light-mode-button {
-        height: 38px;
-        width: 38px;
-        border-radius: 10px;
-    }
+.topbar__nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.15rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
 }
 
-/* טאבלט - 651px עד 900px */
-@media (min-width: 651px) and (max-width: 900px) {
-    .container-fluid {
-        padding: 0.65rem 1.25rem;
-    }
-    
-    .main-symbol {
-        width: 40px;
-        height: 40px;
-    }
-    
-    .nav-name {
-        font-size: 1.1rem;
-        margin-left: 10px;
-        padding: 7px 14px;
-    }
-    
-    .dark-light-mode-button {
-        height: 42px;
-        width: 42px;
-    }
+.topbar__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 0.8rem;
+    border-radius: 10px;
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
 }
 
-/* דסקטופ קטן - 901px עד 1200px */
-@media (min-width: 901px) and (max-width: 1200px) {
-    .container-fluid {
-        padding: 0.75rem 2rem;
-    }
-    
-    .main-symbol {
-        width: 44px;
-        height: 44px;
-    }
-    
-    .nav-name {
-        font-size: 1.25rem;
-        margin-left: 14px;
-        padding: 9px 18px;
-    }
+.topbar__link:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.1);
 }
 
-/* דסקטופ גדול - מעל 1200px */
-@media (min-width: 1201px) {
-    .container-fluid {
-        padding: 1rem 3rem;
-        max-width: 1440px;
-        margin: 0 auto;
-    }
-    
-    .main-symbol {
-        width: 46px;
-        height: 46px;
-    }
-    
-    .nav-name {
-        font-size: 1.3rem;
-        margin-left: 16px;
-        padding: 10px 20px;
-    }
-    
-    .dark-light-mode-button {
-        height: 46px;
-        width: 46px;
-        border-radius: 14px;
-    }
+.topbar__link.active {
+    color: #1d2216;
+    background: #e3a72f;
 }
 
-/* כלי תצוגה: נגישות + מצב כהה/בהיר */
+/* ---------- Tool buttons (accessibility, theme) ---------- */
 .nav-tools {
     display: flex;
     align-items: center;
     gap: 0.5rem;
     margin-inline-start: auto;
-    margin-inline-end: 0.5rem;
 }
 
 .nav-tool-btn {
@@ -619,42 +121,197 @@
     justify-content: center;
     width: 44px;
     height: 44px;
-    border-radius: 12px;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.08);
     color: #ffffff;
-    font-size: 1.25rem;
+    font-size: 1.2rem;
     cursor: pointer;
-    transition: background 0.3s ease, transform 0.3s ease, border-color 0.3s ease;
 }
 
 .nav-tool-btn:hover,
 .nav-tool-btn[aria-expanded="true"] {
-    background: linear-gradient(135deg, rgba(76, 175, 80, 0.35) 0%, rgba(76, 175, 80, 0.15) 100%);
-    border-color: rgba(76, 175, 80, 0.6);
-    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.18);
+    border-color: #e3a72f;
 }
 
 .nav-tool-btn svg {
     pointer-events: none;
 }
 
-@media (min-width: 992px) {
-    .nav-tools {
-        order: 3;
-        margin-inline-start: 0.75rem;
-        margin-inline-end: 0;
+/* ---------- Bottom tab bar (phones only) ---------- */
+.tabbar {
+    display: none;
+}
+
+@media (max-width: 991.98px) {
+    .topbar {
+        position: relative; /* on phones the top bar scrolls away, the tab bar stays */
+    }
+
+    .topbar__inner {
+        min-height: 58px;
+        padding: 0 0.75rem;
+        gap: 0.75rem;
+    }
+
+    .topbar__nav {
+        display: none;
+    }
+
+    .topbar__name {
+        font-size: 1.05rem;
+    }
+
+    .tabbar {
+        display: block;
+        position: fixed;
+        inset: auto 0 0 0;
+        z-index: 1030;
+        direction: rtl;
+        background: #ffffff;
+        border-top: 1px solid #ddd6c3;
+        box-shadow: 0 -4px 16px rgba(29, 34, 22, 0.08);
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .tabbar ul {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.25rem;
+        margin: 0;
+        padding: 0.35rem 0.4rem;
+        list-style: none;
+    }
+
+    .tabbar__item {
+        width: 100%;
+        min-height: 54px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.15rem;
+        border: none;
+        border-radius: 12px;
+        background: transparent;
+        color: #4a4f40;
+        font-family: inherit;
+        font-size: 0.8rem;
+        font-weight: 700;
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+    .tabbar__item svg {
+        font-size: 1.25rem;
+    }
+
+    .tabbar__item:hover {
+        color: #1d2216;
+        background: #f1f5e8;
+    }
+
+    .tabbar__item.is-active {
+        color: #ffffff;
+        background: #34421f;
+    }
+
+    /* keep the page's last lines above the tab bar */
+    .Default {
+        padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom));
     }
 }
 
-@media (max-width: 400px) {
-    .nav-tool-btn {
-        width: 40px;
-        height: 40px;
-        font-size: 1.1rem;
+/* ---------- Full menu sheet (phones) ---------- */
+.site-menu__backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1020;
+    background: rgba(29, 34, 22, 0.45);
+}
+
+.site-menu {
+    position: fixed;
+    inset: auto 0 calc(var(--tabbar-h) + env(safe-area-inset-bottom)) 0;
+    z-index: 1025;
+    max-height: calc(100vh - var(--tabbar-h) - 4rem);
+    overflow-y: auto;
+    direction: rtl;
+    padding: 1.1rem 1.25rem 1.25rem;
+    background: #f3f0e6;
+    border-top: 3px solid #e3a72f;
+    border-radius: 18px 18px 0 0;
+    box-shadow: 0 -8px 30px rgba(29, 34, 22, 0.2);
+}
+
+.site-menu__title {
+    margin: 0 0 0.5rem;
+    font-size: 1.3rem !important;
+    font-weight: 800;
+    color: #1d2216;
+}
+
+.site-menu__group + .site-menu__group {
+    margin-top: 0.9rem;
+}
+
+.site-menu__group-title {
+    margin: 0 0 0.35rem;
+    font-size: 0.85rem !important;
+    font-weight: 800;
+    color: #4b5d2c;
+}
+
+.site-menu__group ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.site-menu__link {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 0.9rem;
+    border: 1px solid #ddd6c3;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #1d2216;
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.site-menu__link:hover {
+    color: #1d2216;
+    border-color: #4b5d2c;
+}
+
+.site-menu__link.active {
+    color: #ffffff;
+    background: #34421f;
+    border-color: #34421f;
+}
+
+/* the sheet exists only on phones */
+@media (min-width: 992px) {
+    .site-menu,
+    .site-menu__backdrop {
+        display: none;
     }
-    .nav-tools {
-        gap: 0.35rem;
-        margin-inline-end: 0.35rem;
+}
+
+@media (max-width: 380px) {
+    .topbar__unit {
+        display: none;
+    }
+
+    .nav-tool-btn {
+        width: 42px;
+        height: 42px;
     }
 }

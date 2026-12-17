@@ -1,6 +1,6 @@
 .alphabet-container {
     min-height: 100vh;
-    background: linear-gradient(135deg, #e3f2fd 0%, #f3e5f5 50%, #e8f5e8 100%);
+    background: linear-gradient(135deg, #f6f3ea 0%, #f3e5f5 50%, #f6f3ea 100%);
     padding: 1rem;
     direction: rtl;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -28,8 +28,8 @@
 
 .alphabet-search-input:focus {
     outline: none;
-    border-color: #2196f3;
-    box-shadow: 0 4px 20px rgba(33, 150, 243, 0.3);
+    border-color: #4b5d2c;
+    box-shadow: 0 4px 20px rgba(75, 93, 44, 0.3);
     transform: translateY(-2px);
 }
 
@@ -58,7 +58,7 @@
     padding: 1.5rem;
     text-align: center;
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-    border: 2px solid #e3f2fd;
+    border: 2px solid #f6f3ea;
     transition: all 0.3s ease;
 }
 
@@ -69,7 +69,7 @@
 
 .info-card h3 {
     margin: 0 0 1rem 0;
-    color: #2e7d32;
+    color: #34421f;
     font-size: 1.1rem;
 }
 
@@ -95,7 +95,7 @@
     border-radius: 12px;
     overflow-x: auto;
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-    border: 2px solid #e3f2fd;
+    border: 2px solid #f6f3ea;
 }
 
 .alphabet-table {
@@ -135,7 +135,7 @@
 }
 
 .letter-row:hover {
-    background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+    background: linear-gradient(135deg, #f6f3ea 0%, #ddd6c3 100%);
     transform: scale(1.02);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
@@ -149,7 +149,7 @@
 
 .letter-name {
     font-weight: 600;
-    color: #2e7d32;
+    color: #34421f;
     direction: rtl;
 }
 
@@ -202,12 +202,12 @@
     border-radius: 12px;
     padding: 2rem;
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-    border: 2px solid #e3f2fd;
+    border: 2px solid #f6f3ea;
 }
 
 .forms-explanation h3 {
     text-align: center;
-    color: #2e7d32;
+    color: #34421f;
     margin: 0 0 2rem 0;
     font-size: 1.5rem;
 }

@@ -25,20 +25,22 @@ import CombatInterrogation from '../pages/CombatInterrogation/CombatInterrogatio
 import DevPage from '../pages/DevPage/DevPage';
 import AccessibilityStatement from '../pages/AccessibilityStatement/AccessibilityStatement';
 import PrivacyPolicy from '../pages/PrivacyPolicy/PrivacyPolicy';
+import Routines from '../pages/Routines/Routines';
 
 const INTRO_SEEN_KEY = 'introSeen';
 const INTRO_DURATION_MS = 3500;
-const SITE_TITLE = 'פק"ל ערבית ללוחמי חי"ר';
+const SITE_TITLE = 'פק"ל ערבית ללוחמים';
 
 // Each page gets its own <title> (WCAG 2.4.2)
 const PAGE_TITLES: Record<string, string> = {
   '/': 'עמוד הבית',
+  '/routines': 'פק"לים',
   '/suspect': 'נוהל מעצר חשוד',
   '/arrest': 'מעצר מבוקש',
   '/checkpost': "צ'קפוסט",
   '/vocabulary': 'אוצר מילים',
   '/arabic-alphabet': 'אלפבית ערבי',
-  '/combat-interrogation': 'מבוא לתשאול קרבי',
+  '/combat-interrogation': 'תשאול קרבי',
   '/DevPage': 'אודות',
   '/contact': 'צור קשר',
   '/accessibility': 'הצהרת נגישות',
@@ -122,6 +124,7 @@ export default function Default() {
       <main id="main-content" ref={mainRef} tabIndex={-1}>
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/routines" element={<Routines />} />
           <Route path="/suspect" element={<Suspect />} />
           <Route path="/arrest" element={<Arrest />} />
           <Route path="/checkpost" element={<Checkpost />} />
