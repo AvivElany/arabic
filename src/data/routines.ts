@@ -72,10 +72,3 @@ const FIRST_TEN = [
 export const firstPhrases: ISentenceData[] = FIRST_TEN
     .map(hebrew => essentialPhrases.find(w => w.hebrew === hebrew))
     .filter((w): w is ISentenceData => w !== undefined)
-
-/** Same phrase all day, a different one each day */
-export function phraseOfTheDay(date = new Date()): ISentenceData {
-    const start = new Date(date.getFullYear(), 0, 0)
-    const day = Math.floor((date.getTime() - start.getTime()) / 86_400_000)
-    return essentialPhrases[day % essentialPhrases.length]
-}

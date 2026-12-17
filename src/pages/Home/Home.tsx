@@ -3,14 +3,10 @@ import { FaArrowLeft } from 'react-icons/fa'
 import Importance from '../../components/Importance/Importance'
 import Meets from '../../components/Meets/Meets'
 import RoutineGrid from '../../components/RoutineGrid/RoutineGrid'
-import Board from '../../components/Board/Board'
-import Sentence from '../../components/Sentence/Sentence'
-import { firstPhrases, phraseOfTheDay, vocabularyWordCount } from '../../data/routines'
+import { vocabularyWordCount } from '../../data/routines'
 import './Home.css'
 
 export default function Home() {
-    const today = phraseOfTheDay();
-
     return (
         <div className='Home'>
             {/* ---------- Hero ---------- */}
@@ -22,35 +18,14 @@ export default function Home() {
                         פק"לים מוכנים לכל שגרה מבצעית ואוצר מילים שימושי, עם תעתיק לעברית שאפשר להגיד בקול כבר בפעם הראשונה.
                     </p>
                     <div className="home-hero__actions">
-                        <a href="#first-phrases" className="btn-field btn-field--amber">10 משפטים ראשונים</a>
-                        <Link to="/routines" className="btn-field btn-field--outline">לכל הפק"לים</Link>
+                        <Link to="/routines" className="btn-field btn-field--amber">לכל הפק"לים</Link>
+                        <Link to="/vocabulary" className="btn-field btn-field--outline">אוצר מילים</Link>
                     </div>
                 </div>
-
-                <div className="home-hero__today">
-                    <p className="home-hero__today-label">משפט היום</p>
-                    <Sentence {...today} />
-                </div>
             </section>
 
-            {/* ---------- Routines ---------- */}
-            <section className="home-section" aria-labelledby="routines-title">
-                <div className="home-section__head">
-                    <h2 id="routines-title" className="home-section__title">פק"לים לפי שגרה</h2>
-                    <Link to="/routines" className="home-section__more">כל הפק"לים <FaArrowLeft aria-hidden="true" /></Link>
-                </div>
-                <RoutineGrid />
-            </section>
-
-            {/* ---------- First 10 phrases ---------- */}
-            <section id="first-phrases" className="home-section" aria-labelledby="first-title">
-                <div className="home-section__head">
-                    <h2 id="first-title" className="home-section__title">10 משפטים ראשונים</h2>
-                    <Link to="/vocabulary" className="home-section__more">לכל המילים <FaArrowLeft aria-hidden="true" /></Link>
-                </div>
-                <p className="home-section__lead">מה שכדאי לדעת לפני המפגש הראשון. השורה המודגשת היא מה שאומרים בקול.</p>
-                <Board data={firstPhrases} label="10 משפטים ראשונים" />
-            </section>
+            <Importance />
+            <Meets />
 
             {/* ---------- Learn ---------- */}
             <section className="home-section" aria-labelledby="learn-title">
@@ -104,8 +79,14 @@ export default function Home() {
                 </ul>
             </section>
 
-            <Importance />
-            <Meets />
+            {/* ---------- Routines ---------- */}
+            <section className="home-section" aria-labelledby="routines-title">
+                <div className="home-section__head">
+                    <h2 id="routines-title" className="home-section__title">פק"לים לפי שגרה</h2>
+                    <Link to="/routines" className="home-section__more">כל הפק"לים <FaArrowLeft aria-hidden="true" /></Link>
+                </div>
+                <RoutineGrid />
+            </section>
         </div>
     )
 }
