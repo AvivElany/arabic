@@ -111,11 +111,6 @@
 .pron-card__ex-he {
     color: #4a4f40;
 }
-
-.pron-card__speak {
-    margin-inline-start: auto;
-}
-
 @media (max-width: 480px) {
     .pron-list {
         grid-template-columns: 1fr;

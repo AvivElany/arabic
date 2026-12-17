@@ -1,7 +1,6 @@
 import './Sentence.css'
 import { useState } from 'react'
 import { FaExclamationTriangle, FaExpand } from 'react-icons/fa'
-import SpeakButton from '../SpeakButton/SpeakButton'
 import ShowCard from '../ShowCard/ShowCard'
 
 interface ISentenceProps {
@@ -42,7 +41,6 @@ export default function Sentence(props: ISentenceProps) {
             <span>הראה לו</span>
             <span className="sr-only">: {props.hebrew}</span>
           </button>
-          <SpeakButton text={props.arabic} label={props.hebrew} />
         </div>
       )}
       {props.notice && (

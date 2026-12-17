@@ -87,8 +87,3 @@
 .show-card__close:hover {
     background: #4b5d2c;
 }
-
-.show-card .show-card__speak {
-    min-height: 48px;
-    font-size: 1.05rem;
-}

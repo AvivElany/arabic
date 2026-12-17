@@ -1,6 +1,5 @@
 import { useEffect, useRef } from 'react'
 import { FaTimes } from 'react-icons/fa'
-import SpeakButton from '../SpeakButton/SpeakButton'
 import './ShowCard.css'
 
 interface IShowCardProps {
@@ -44,7 +43,6 @@ export default function ShowCard({ hebrew, taatik, arabic, onClose }: IShowCardP
                     <span className="show-card__taatik">{taatik}</span>
                 </p>
                 <div className="show-card__actions">
-                    <SpeakButton text={arabic} label={hebrew} withText className="show-card__speak" />
                     <button type="button" className="show-card__close" onClick={close} autoFocus>
                         <FaTimes aria-hidden="true" />
                         <span>סגירה</span>

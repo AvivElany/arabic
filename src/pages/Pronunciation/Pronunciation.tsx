@@ -2,7 +2,6 @@ import '../Routine.css'
 import './Pronunciation.css'
 import { Link } from 'react-router-dom'
 import PageHeader from '../../components/PageHeader/PageHeader'
-import SpeakButton from '../../components/SpeakButton/SpeakButton'
 
 interface ISound {
     letter: string
@@ -112,7 +111,6 @@ export default function Pronunciation() {
                                 <span lang="ar" className="pron-card__ex-ar">{s.example.arabic}</span>
                                 <span className="pron-card__ex-taatik">{s.example.taatik}</span>
                                 <span className="pron-card__ex-he">({s.example.hebrew})</span>
-                                <SpeakButton text={s.example.arabic} label={s.example.hebrew} className="pron-card__speak" />
                             </div>
                         </li>
                     ))}
@@ -122,7 +120,7 @@ export default function Pronunciation() {
             <section className="routine-section" aria-labelledby="more-title">
                 <h2 id="more-title" className="routine-section__title">להמשך</h2>
                 <p className="routine-section__lead">
-                    יש בטלפון קול ערבי? ליד כל משפט באתר יופיע כפתור השמעה. רוצים לראות את כל האותיות? <Link to="/arabic-alphabet">האלפבית הערבי</Link>.
+                    רוצים לראות את כל האותיות? <Link to="/arabic-alphabet">האלפבית הערבי</Link>.
                     ההבדלים בין האזורים מוסברים ב<Link to="/dialect">עמוד הניבים</Link>.
                 </p>
             </section>
