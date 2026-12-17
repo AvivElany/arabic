@@ -1,0 +1,94 @@
+.show-card {
+    width: 100vw;
+    max-width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: #ffffff;
+    color: #1d2216;
+}
+
+.show-card::backdrop {
+    background: rgba(29, 34, 22, 0.6);
+}
+
+.show-card__inner {
+    box-sizing: border-box;
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    padding: 2rem 1.25rem calc(2rem + env(safe-area-inset-bottom));
+    text-align: center;
+    border-top: 8px solid #e3a72f;
+}
+
+.show-card p {
+    margin: 0;
+}
+
+/* the text the other person reads: as large as the screen allows */
+.show-card__arabic {
+    color: #1d2216;
+    font-family: 'Noto Naskh Arabic', 'Segoe UI', Tahoma, sans-serif;
+    font-size: clamp(2.8rem, 15vw, 7rem) !important;
+    font-weight: 600;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.show-card__meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    direction: rtl;
+}
+
+.show-card__hebrew {
+    color: #4a4f40;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.show-card__taatik {
+    color: #24400f;
+    font-size: 1.3rem;
+    font-weight: 800;
+}
+
+.show-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    direction: rtl;
+}
+
+.show-card__close {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 48px;
+    padding: 0 1.4rem;
+    border: none;
+    border-radius: 12px;
+    background: #34421f;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.show-card__close:hover {
+    background: #4b5d2c;
+}
+
+.show-card .show-card__speak {
+    min-height: 48px;
+    font-size: 1.05rem;
+}

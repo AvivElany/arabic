@@ -8,8 +8,8 @@ import './Meets.css'
 const meets: { label: string; Icon: IconType; to?: string }[] = [
     { label: 'סיורים', Icon: FaCarSide },
     { label: 'מעצרים', Icon: FaHandcuffs, to: '/arrest' },
-    { label: 'מיפויים', Icon: FaMapMarkedAlt },
-    { label: 'אבטחת צמתים', Icon: FaShieldAlt },
+    { label: 'מיפויים', Icon: FaMapMarkedAlt, to: '/mapping' },
+    { label: 'אבטחת צמתים', Icon: FaShieldAlt, to: '/traffic' },
     { label: "צ'קפוסט", Icon: FaClipboardList, to: '/checkpost' },
     { label: 'פטרול בכפרים', Icon: FaWalking },
 ]

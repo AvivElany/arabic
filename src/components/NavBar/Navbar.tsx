@@ -13,8 +13,10 @@ interface INavLink { to: string; label: string }
 /* Desktop top bar */
 const desktopLinks: INavLink[] = [
     { to: '/', label: 'בית' },
-    ...routines.map(r => ({ to: r.to, label: r.short })),
+    { to: '/routines', label: 'פק"לים' },
     { to: '/vocabulary', label: 'אוצר מילים' },
+    { to: '/pronunciation', label: 'הגייה' },
+    { to: '/etiquette', label: 'התנהגות' },
     { to: '/arabic-alphabet', label: 'אלפבית' },
 ]
 
@@ -32,7 +34,10 @@ const menuGroups: { title: string; links: INavLink[] }[] = [
         title: 'ללמוד',
         links: [
             { to: '/vocabulary', label: 'אוצר מילים' },
+            { to: '/pronunciation', label: 'מדריך הגייה' },
+            { to: '/etiquette', label: 'התנהגות מכבדת' },
             { to: '/arabic-alphabet', label: 'האלפבית הערבי' },
+            { to: '/dialect', label: 'ניבים ולהגים' },
         ],
     },
     {
@@ -92,7 +97,13 @@ export default function Navbar() {
                         <ul>
                             {desktopLinks.map(link => (
                                 <li key={link.to}>
-                                    <NavLink to={link.to} end={link.to === '/'} className="topbar__link">
+                                    <NavLink
+                                        to={link.to}
+                                        end={link.to === '/'}
+                                        className={({ isActive }) =>
+                                            `topbar__link ${isActive || (link.to === '/routines' && routinesActive) ? 'active' : ''}`
+                                        }
+                                    >
                                         {link.label}
                                     </NavLink>
                                 </li>

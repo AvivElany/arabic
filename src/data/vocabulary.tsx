@@ -406,6 +406,59 @@ export const vocabulary: IVocabularyCategory[] = [
         ]
     },
 
+    {category: "ימי השבוע",
+        words: [
+            { hebrew: "ראשון", taatik: "אִל-אַחַד", arabic: "الأحد", english: "Sunday" },
+            { hebrew: "שני", taatik: "אִל-תְּנֵין", arabic: "الاثنين", english: "Monday" },
+            { hebrew: "שלישי", taatik: "אִל-תַּלַאתַא", arabic: "الثلاثاء", english: "Tuesday" },
+            { hebrew: "רביעי", taatik: "אִל-אַרְבְּעַא", arabic: "الأربعاء", english: "Wednesday" },
+            { hebrew: "חמישי", taatik: "אִל-ח'ַמִיס", arabic: "الخميس", english: "Thursday" },
+            { hebrew: "שישי", taatik: "אִל-גֻ'מְעַה", arabic: "الجمعة", english: "Friday" },
+            { hebrew: "שבת", taatik: "אִל-סַבְּת", arabic: "السبت", english: "Saturday" },
+            { hebrew: "ביום ראשון", taatik: "יוֹם אִל-אַחַד", arabic: "يوم الأحد", english: "on Sunday" }
+        ]
+    },
+
+    {category: "שעה ותזמון",
+        words: [
+            { hebrew: "מה השעה?", taatik: "אַדֵּיש אִל-סַאעַה?", arabic: "قديش الساعة؟", english: "what time is it?" },
+            { hebrew: "בשעה חמש", taatik: "אִל-סַאעַה ח'ַמְסֶה", arabic: "الساعة خمسة", english: "at five o'clock" },
+            { hebrew: "חמש וחצי", taatik: "ח'ַמְסֶה וּנֻץ", arabic: "خمسة ونص", english: "half past five" },
+            { hebrew: "בעוד חצי שעה", taatik: "בַּעְד נֻץ סַאעַה", arabic: "بعد نص ساعة", english: "in half an hour" },
+            { hebrew: "בעוד רבע שעה", taatik: "בַּעְד רֻבְּע סַאעַה", arabic: "بعد ربع ساعة", english: "in a quarter of an hour" },
+            { hebrew: "עכשיו", taatik: "הַלְּא", arabic: "هلأ", english: "now" },
+            { hebrew: "עוד מעט", taatik: "כַּמַאן שְוַי", arabic: "كمان شوي", english: "in a little while" },
+            { hebrew: "אחר כך", taatik: "בַּעְדֵין", arabic: "بعدين", english: "later" },
+            { hebrew: "מתי?", taatik: "אֵימְתַא?", arabic: "إيمتى؟", english: "when?" },
+            { hebrew: "מוקדם", taatik: "בַּכִּיר", arabic: "بكير", english: "early" },
+            { hebrew: "מאוחר", taatik: "מִתְאַח'ֵּר", arabic: "متأخر", english: "late" },
+            { hebrew: "בצהריים", taatik: "אִל-דֻּ'הֻר", arabic: "الظهر", english: "at noon" },
+            { hebrew: "בחצות", taatik: "נֻץ אִל-לֵיל", arabic: "نص الليل", english: "at midnight" }
+        ]
+    },
+
+    {category: "נסיעה והכוונה",
+        words: [
+            { hebrew: "ישר", taatik: "דֻּעְ'רִי", arabic: "دغري", english: "straight ahead" },
+            { hebrew: "פנה ימינה", taatik: "לִיף יַמִין", arabic: "لفّ يمين", english: "turn right" },
+            { hebrew: "פנה שמאלה", taatik: "לִיף שְמַאל", arabic: "لفّ شمال", english: "turn left" },
+            { hebrew: "הסיבוב הבא", taatik: "אִל-לַפֶּה אִל-גַ'איֶה", arabic: "اللفة الجاية", english: "the next turn" },
+            { hebrew: "אחרי המסגד", taatik: "בַּעְד אִל-גַ'אמֵע", arabic: "بعد الجامع", english: "after the mosque" },
+            { hebrew: "ליד בית הספר", taatik: "גַ'נְבּ אִל-מַדְרַסֶה", arabic: "جنب المدرسة", english: "next to the school" },
+            { hebrew: "בכניסה לכפר", taatik: "עִנְד מַדְח'ַל אִל-בַּלַד", arabic: "عند مدخل البلد", english: "at the village entrance" },
+            { hebrew: "כיכר", taatik: "דַּוַּאר", arabic: "دوّار", english: "roundabout" },
+            { hebrew: "צומת", taatik: "מַפְרַק", arabic: "مفرق", english: "junction" },
+            { hebrew: "רמזור", taatik: "אִשַארַה", arabic: "إشارة", english: "traffic light" },
+            { hebrew: "גשר", taatik: "גִ'סְר", arabic: "جسر", english: "bridge" },
+            { hebrew: "עלייה", taatik: "טַלְעַה", arabic: "طلعة", english: "uphill" },
+            { hebrew: "ירידה", taatik: "נַזְלֶה", arabic: "نزلة", english: "downhill" },
+            { hebrew: "כביש ראשי", taatik: "שַארֵע רַאִיסִי", arabic: "شارع رئيسي", english: "main road" },
+            { hebrew: "דרך עפר", taatik: "טַרִיק תֻרַאבִּיֶּה", arabic: "طريق ترابية", english: "dirt road" },
+            { hebrew: "רחוק", taatik: "בְּעִיד", arabic: "بعيد", english: "far" },
+            { hebrew: "קרוב", taatik: "קַרִיבּ", arabic: "قريب", english: "near" }
+        ]
+    },
+
     {category: "מזג אוויר",
         words: [
             { hebrew: "שמש", taatik: "שַמְס", arabic: "شمس", english: "sun" },

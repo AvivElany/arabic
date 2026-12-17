@@ -1,9 +1,10 @@
 import './Dialect.css'
+import { Link } from 'react-router-dom'
 
 export default function Dialect() {
     return (
         <div id='Dialect' className="dialect-container">
-            <h2 className='dialect-title'><span className='dialect-symbol' aria-hidden='true'>🌍</span> ניבים ולהגים בשפה הערבית</h2>
+            <h1 className='dialect-title'>ניבים ולהגים בשפה הערבית</h1>
 
             <section>
                 <h3>רקע כללי</h3>
@@ -87,6 +88,9 @@ export default function Dialect() {
                     <li><strong>ق (קוף)</strong> – ק' מהגרון, לא רגילה בעברית</li>
                     <li><strong>ظ (ט׳א)</strong> – מעין ט/ז לחוצה על הלשון</li>
                 </ul>
+                <p>
+                    איך לומר אותם בפועל, ואיך הם כתובים בתעתיק באתר: <Link to="/pronunciation">מדריך ההגייה</Link>.
+                </p>
             </section>
         </div>
     );

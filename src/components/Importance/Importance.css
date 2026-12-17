@@ -28,37 +28,6 @@
     line-height: 1.7;
 }
 
-.importance-facts {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 0.75rem;
-    margin: 0.75rem 0 0;
-    padding: 0;
-    list-style: none;
-}
-
-.importance-facts li {
-    display: flex;
-    flex-direction: column;
-    gap: 0.2rem;
-    padding: 0.9rem 1rem;
-    background: #f6f3ea;
-    border-right: 5px solid #e3a72f;
-    border-radius: 10px;
-}
-
-.importance-facts strong {
-    color: #24400f;
-    font-family: 'Heebo', sans-serif;
-    font-size: 1.6rem;
-    font-weight: 900;
-}
-
-.importance-facts span {
-    color: #4a4f40;
-    font-size: 0.98rem;
-}
-
 @media (max-width: 650px) {
     .Importance {
         padding: 1.25rem 1.1rem 1.1rem;

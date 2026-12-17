@@ -7,6 +7,8 @@ export interface ISentenceData {
     arabic: string;
     english?: string;
     notice?: string;
+    /** the fixed reply to a greeting, as transliteration */
+    answer?: string;
 }
 
 interface IBoardProps {
@@ -27,6 +29,7 @@ export default function Board(props: IBoardProps) {
                         arabic={item.arabic}
                         english={item.english}
                         notice={item.notice}
+                        answer={item.answer}
                     />
                 </li>
             ))}

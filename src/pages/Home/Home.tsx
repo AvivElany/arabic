@@ -1,7 +1,5 @@
 import { Link } from 'react-router-dom'
 import { FaArrowLeft } from 'react-icons/fa'
-import Contact from '../../components/Contact/Contact'
-import Dialect from '../Dialect/Dialect'
 import Importance from '../../components/Importance/Importance'
 import Meets from '../../components/Meets/Meets'
 import RoutineGrid from '../../components/RoutineGrid/RoutineGrid'
@@ -62,7 +60,7 @@ export default function Home() {
                         <Link to="/vocabulary" className="learn-link learn-link--primary">
                             <span className="learn-link__text">
                                 <span className="learn-link__name">אוצר מילים</span>
-                                <span className="learn-link__desc">{vocabularyWordCount} מילים · חיפוש בלי ניקוד</span>
+                                <span className="learn-link__desc">{vocabularyWordCount} מילים, לפי נושאים</span>
                             </span>
                             <FaArrowLeft aria-hidden="true" />
                         </Link>
@@ -77,21 +75,37 @@ export default function Home() {
                         </Link>
                     </li>
                     <li>
-                        <a href="#Dialect" className="learn-link">
+                        <Link to="/pronunciation" className="learn-link">
+                            <span className="learn-link__text">
+                                <span className="learn-link__name">מדריך הגייה</span>
+                                <span className="learn-link__desc">איך אומרים ח, ע, ק ושאר האותיות הקשות</span>
+                            </span>
+                            <FaArrowLeft aria-hidden="true" />
+                        </Link>
+                    </li>
+                    <li>
+                        <Link to="/etiquette" className="learn-link">
+                            <span className="learn-link__text">
+                                <span className="learn-link__name">התנהגות מכבדת</span>
+                                <span className="learn-link__desc">ברכות, נשים, רמדאן ומחוות</span>
+                            </span>
+                            <FaArrowLeft aria-hidden="true" />
+                        </Link>
+                    </li>
+                    <li>
+                        <Link to="/dialect" className="learn-link">
                             <span className="learn-link__text">
                                 <span className="learn-link__name">הניב המדובר</span>
                                 <span className="learn-link__desc">ההבדל בין ערבית ספרותית למדוברת</span>
                             </span>
                             <FaArrowLeft aria-hidden="true" />
-                        </a>
+                        </Link>
                     </li>
                 </ul>
             </section>
 
             <Importance />
             <Meets />
-            <Dialect />
-            <Contact headingLevel={2} />
         </div>
     )
 }

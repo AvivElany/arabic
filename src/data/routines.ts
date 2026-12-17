@@ -3,6 +3,7 @@ import { suspect } from './suspect'
 import { arrest } from './arrest'
 import { interrogation } from './interrogation'
 import { vocabulary } from './vocabulary'
+import { mapping, traffic, curfew, medical, type IFieldRoutine } from './fieldRoutines'
 import type { ISentenceData } from '../components/Board/Board'
 
 export interface IRoutine {
@@ -13,6 +14,9 @@ export interface IRoutine {
     description: string;
     count: number;
 }
+
+const fromField = ({ to, short, name, description, sentences }: IFieldRoutine): IRoutine =>
+    ({ to, short, name, description, count: sentences.length })
 
 const interrogationCount = interrogation.reduce((sum, c) => sum + c.words.length, 0)
 
@@ -25,6 +29,7 @@ export const routines: IRoutine[] = [
         description: 'תשאול ראשוני בחסם רגלי או רכבים, ומה עושים עם רכב חשוד.',
         count: checkpost.length + mashtuba.length,
     },
+    fromField(traffic),
     {
         to: '/suspect',
         short: 'חשוד',
@@ -39,6 +44,7 @@ export const routines: IRoutine[] = [
         description: 'עבודה מול בעל הבית ושליטה בבני הבית.',
         count: arrest.length,
     },
+    fromField(mapping),
     {
         to: '/combat-interrogation',
         short: 'תשאול',
@@ -46,6 +52,8 @@ export const routines: IRoutine[] = [
         description: 'שם, כתובת, מי עוד בבית ושאלות ממוקדות.',
         count: interrogationCount,
     },
+    fromField(curfew),
+    fromField(medical),
 ]
 
 export const vocabularyWordCount = vocabulary.reduce((sum, c) => sum + c.words.length, 0)

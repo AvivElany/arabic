@@ -33,3 +33,10 @@
     color: #4a4f40;
     font-size: 1.02rem !important;
 }
+
+.routine-section__lead a {
+    color: #24400f;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}

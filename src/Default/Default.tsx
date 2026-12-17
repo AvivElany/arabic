@@ -1,12 +1,9 @@
-import './Default.css'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
 import { useScrollToTop } from '../hooks/useScrollToTop'
-import { usePreferences } from '../preferences/PreferencesContext'
 
 // components
-import SayHallo from '../components/SayHallo/SayHallo';
 import Navbar from '../components/NavBar/Navbar';
 import Footer from '../components/Footer/Footer';
 import Contact from '../components/Contact/Contact';
@@ -26,9 +23,12 @@ import DevPage from '../pages/DevPage/DevPage';
 import AccessibilityStatement from '../pages/AccessibilityStatement/AccessibilityStatement';
 import PrivacyPolicy from '../pages/PrivacyPolicy/PrivacyPolicy';
 import Routines from '../pages/Routines/Routines';
+import FieldRoutine from '../pages/FieldRoutine/FieldRoutine';
+import Dialect from '../pages/Dialect/Dialect';
+import Pronunciation from '../pages/Pronunciation/Pronunciation';
+import Etiquette from '../pages/Etiquette/Etiquette';
+import { fieldRoutines } from '../data/fieldRoutines';
 
-const INTRO_SEEN_KEY = 'introSeen';
-const INTRO_DURATION_MS = 3500;
 const SITE_TITLE = 'פק"ל ערבית ללוחמים';
 
 // Each page gets its own <title> (WCAG 2.4.2)
@@ -41,54 +41,23 @@ const PAGE_TITLES: Record<string, string> = {
   '/vocabulary': 'אוצר מילים',
   '/arabic-alphabet': 'אלפבית ערבי',
   '/combat-interrogation': 'תשאול קרבי',
+  ...Object.fromEntries(Object.values(fieldRoutines).map(r => [r.to, r.name])),
+  '/pronunciation': 'מדריך הגייה',
+  '/etiquette': 'התנהגות מכבדת',
+  '/dialect': 'ניבים ולהגים',
   '/DevPage': 'אודות',
   '/contact': 'צור קשר',
   '/accessibility': 'הצהרת נגישות',
   '/privacy': 'מדיניות פרטיות',
 };
 
-function readIntroSeen() {
-  try {
-    return sessionStorage.getItem(INTRO_SEEN_KEY) === '1';
-  } catch {
-    return false;
-  }
-}
-
-function markIntroSeen() {
-  try {
-    sessionStorage.setItem(INTRO_SEEN_KEY, '1');
-  } catch {
-    // storage blocked: the intro will simply show again next visit
-  }
-}
-
 export default function Default() {
   const location = useLocation();
-  const { reduceMotion } = usePreferences();
   const mainRef = useRef<HTMLElement>(null);
   const isFirstRoute = useRef(true);
 
-  // Show the intro screen only once per browser session, and never when motion is reduced
-  const [loading, setLoading] = useState(() => !readIntroSeen());
-  const showIntro = loading && !reduceMotion;
-
   // Use the custom hook for scroll to top
   useScrollToTop();
-
-  const finishIntro = () => {
-    markIntroSeen();
-    setLoading(false);
-  };
-
-  useEffect(() => {
-    if (!showIntro) return;
-    const timer = setTimeout(() => {
-      markIntroSeen();
-      setLoading(false);
-    }, INTRO_DURATION_MS);
-    return () => clearTimeout(timer);
-  }, [showIntro]);
 
   // Page title + move keyboard / screen-reader focus to the new page's content
   useEffect(() => {
@@ -101,19 +70,6 @@ export default function Default() {
     }
     if (!location.hash) mainRef.current?.focus({ preventScroll: true });
   }, [location.pathname, location.hash]);
-
-  if (showIntro) {
-    return (
-      <div className='Default'>
-        <div className="loader" role="status" aria-label="טוען את האתר">
-          <SayHallo />
-          <button type="button" className="intro-skip" onClick={finishIntro}>
-            דלג לאתר
-          </button>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div className='Default'>
@@ -131,6 +87,13 @@ export default function Default() {
           <Route path="/vocabulary" element={<Vocabulary />} />
           <Route path="/arabic-alphabet" element={<ArabicAlphabetTable />} />
           <Route path="/combat-interrogation" element={<CombatInterrogation />} />
+          <Route path="/mapping" element={<FieldRoutine id="mapping" />} />
+          <Route path="/traffic" element={<FieldRoutine id="traffic" />} />
+          <Route path="/curfew" element={<FieldRoutine id="curfew" />} />
+          <Route path="/medical" element={<FieldRoutine id="medical" />} />
+          <Route path="/pronunciation" element={<Pronunciation />} />
+          <Route path="/etiquette" element={<Etiquette />} />
+          <Route path="/dialect" element={<Dialect />} />
           <Route path="/DevPage" element={<DevPage />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/accessibility" element={<AccessibilityStatement />} />

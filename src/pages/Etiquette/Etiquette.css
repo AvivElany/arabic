@@ -1,0 +1,41 @@
+.etq-topics {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.etq-topic {
+    padding: 1.1rem 1.25rem;
+    background: #ffffff;
+    border: 1px solid #ddd6c3;
+    border-top: 4px solid #34421f;
+    border-radius: 14px;
+}
+
+.etq-topic__title {
+    margin: 0 0 0.6rem;
+    color: #1d2216;
+    font-size: 1.35rem !important;
+    font-weight: 800;
+}
+
+.etq-topic__points {
+    margin: 0;
+    padding-right: 1.2rem;
+    color: #2f3527;
+    font-size: 1.02rem;
+    line-height: 1.7;
+}
+
+.etq-topic__points li + li {
+    margin-top: 0.4rem;
+}
+
+@media (max-width: 480px) {
+    .etq-topics {
+        grid-template-columns: 1fr;
+    }
+}

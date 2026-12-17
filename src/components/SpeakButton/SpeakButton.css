@@ -1,0 +1,30 @@
+.speak-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 0.6rem;
+    border: 1px solid #ddd6c3;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #34421f;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.speak-btn svg {
+    font-size: 1.15rem;
+}
+
+.speak-btn:hover {
+    background: #f6f3ea;
+    border-color: #34421f;
+}
+
+.speak-btn--text {
+    padding: 0 0.9rem;
+}

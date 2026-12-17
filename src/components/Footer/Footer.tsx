@@ -25,7 +25,10 @@ export default function Footer() {
                     <ul>
                         {routines.map(r => <li key={r.to}><Link to={r.to}>{r.name}</Link></li>)}
                         <li><Link to="/vocabulary">אוצר מילים</Link></li>
+                        <li><Link to="/pronunciation">מדריך הגייה</Link></li>
+                        <li><Link to="/etiquette">התנהגות מכבדת</Link></li>
                         <li><Link to="/arabic-alphabet">האלפבית הערבי</Link></li>
+                        <li><Link to="/dialect">ניבים ולהגים</Link></li>
                     </ul>
                 </nav>
 

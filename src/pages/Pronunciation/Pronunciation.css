@@ -1,0 +1,123 @@
+.pron-tips {
+    margin: 0;
+    padding: 1.1rem 2.2rem 1.1rem 1.1rem;
+    background: #ffffff;
+    border: 1px solid #ddd6c3;
+    border-radius: 14px;
+    color: #2f3527;
+    font-size: 1.05rem;
+    line-height: 1.8;
+}
+
+.pron-tips li + li {
+    margin-top: 0.4rem;
+}
+
+.pron-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.pron-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 1rem 1.1rem;
+    background: #ffffff;
+    border: 1px solid #ddd6c3;
+    border-radius: 14px;
+}
+
+.pron-card p {
+    margin: 0;
+}
+
+.pron-card__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.8rem;
+}
+
+.pron-card__letter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 10px;
+    background: #34421f;
+    color: #ffffff;
+    font-family: 'Noto Naskh Arabic', 'Segoe UI', Tahoma, sans-serif;
+    font-size: 1.8rem;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.pron-card__name {
+    color: #1d2216;
+    font-size: 1.25rem;
+    font-weight: 800;
+}
+
+.pron-card__written {
+    margin-inline-start: auto;
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    background: #f6f3ea;
+    color: #4a4f40;
+    font-size: 0.95rem;
+}
+
+.pron-card__written strong {
+    color: #24400f;
+}
+
+.pron-card__how {
+    color: #2f3527;
+    font-size: 1rem !important;
+    line-height: 1.65;
+}
+
+.pron-card__example {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem 0.7rem;
+    margin-top: auto;
+    padding: 0.5rem 0.75rem;
+    background: #f6f3ea;
+    border-right: 5px solid #e3a72f;
+    border-radius: 8px;
+}
+
+.pron-card__ex-ar {
+    color: #3b2f1d;
+    font-family: 'Noto Naskh Arabic', 'Segoe UI', Tahoma, sans-serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+.pron-card__ex-taatik {
+    color: #24400f;
+    font-size: 1.2rem;
+    font-weight: 800;
+}
+
+.pron-card__ex-he {
+    color: #4a4f40;
+}
+
+.pron-card__speak {
+    margin-inline-start: auto;
+}
+
+@media (max-width: 480px) {
+    .pron-list {
+        grid-template-columns: 1fr;
+    }
+}
