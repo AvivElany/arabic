@@ -4,7 +4,7 @@
     max-width: 1440px;
     padding: 0;
     box-sizing: border-box;
-    overflow-x: hidden;
+    overflow-x: clip; /* clip (not hidden) keeps position: sticky working */
 }
 
 /* קבוצה גלובלית של media queries */
@@ -20,7 +20,7 @@
     }
     
     html, body {
-        overflow-x: hidden;
+        overflow-x: clip;
         width: 100%;
     }
 }

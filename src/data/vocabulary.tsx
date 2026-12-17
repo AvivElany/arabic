@@ -1,4 +1,13 @@
-export const vocabulary = [
+import type { IWord } from '../components/WordTable/WordTable'
+
+export interface IVocabularyCategory {
+    category: string;
+    /** first-contact words: shown under "חיוני בשטח" */
+    essential?: boolean;
+    words: IWord[];
+}
+
+export const vocabulary: IVocabularyCategory[] = [
     {category: "תכולת בית",
         words: [
             { hebrew: "בית", taatik: "בֵּית", arabic: "بيت", english: "house" },
@@ -48,7 +57,7 @@ export const vocabulary = [
         ]
     },
 
-    {category: "מילות השאלה הבסיסיות",
+    {category: "מילות השאלה הבסיסיות", essential: true,
         words: [
             { hebrew: "מי?", taatik: "מִין?", arabic: "مين؟", english: "who?" },
             { hebrew: "מה?", taatik: "שׁוּ?", arabic: "شو؟", english: "what?" },
@@ -59,7 +68,7 @@ export const vocabulary = [
         ]
     },
 
-    {category: "מילים בסיסיות",
+    {category: "מילים בסיסיות", essential: true,
         words: [
             { hebrew: "שלום", taatik: "סַלַאם", arabic: "سلام", english: "hello / peace" },
             { hebrew: "מה שלומך?", taatik: "כִּיף חַאלַכּ?", arabic: "كيف حالك؟", english: "how are you?" },
@@ -81,6 +90,164 @@ export const vocabulary = [
             { hebrew: "אני בסדר", taatik: "אַנַא מְנִיח", arabic: "أنا منيح", english: "I'm fine" },
             { hebrew: "לא הבנתי", taatik: "מִש פַאהֵם", arabic: "مش فاهم", english: "I didn’t understand" },
             { hebrew: "אתה מבין?", taatik: "פַאהֵם?", arabic: "فاهم؟", english: "do you understand?" }
+        ]
+    },
+
+    {category: "נימוס והרגעה", essential: true,
+        words: [
+            { hebrew: "בוקר טוב", taatik: "צַבַּאח אִל-ח'ֵיר", arabic: "صباح الخير", english: "good morning" },
+            { hebrew: "ערב טוב", taatik: "מַסַא אִל-ח'ֵיר", arabic: "مسا الخير", english: "good evening" },
+            { hebrew: "להתראות", taatik: "מַע אִס-סַלַאמֶה", arabic: "مع السلامة", english: "goodbye" },
+            { hebrew: "סליחה", taatik: "מַעְלֵש / עַפְוַן", arabic: "معلش / عفواً", english: "sorry / excuse me" },
+            { hebrew: "אין בעיה", taatik: "מַא פִי מֻשְכִּלֶה", arabic: "ما في مشكلة", english: "no problem" },
+            { hebrew: "תירגע", taatik: "רוּק / אִהְדַא", arabic: "روق / اهدا", english: "calm down" },
+            { hebrew: "אל תפחד", taatik: "לַא תְח'ַאף", arabic: "لا تخاف", english: "don't be afraid" },
+            { hebrew: "הכל בסדר", taatik: "כֻּל אִשִי תַמַאם", arabic: "كل إشي تمام", english: "everything is fine" },
+            { hebrew: "רגע", taatik: "לַחְטַ'ה", arabic: "لحظة", english: "one moment" },
+            { hebrew: "חכה", taatik: "אִסְתַנַּא", arabic: "استنى", english: "wait" },
+            { hebrew: "אני לא מדבר ערבית טוב", taatik: "אַנַא מַא בַּחְכִּי עַרַבִּי מְנִיח", arabic: "أنا ما بحكي عربي منيح", english: "I don't speak Arabic well" },
+            { hebrew: "דבר לאט", taatik: "אִחְכִּי שְוַי שְוַי", arabic: "احكي شوي شوي", english: "speak slowly" },
+            { hebrew: "תחזור על זה", taatik: "עִיד כַּמַאן מַרַּה", arabic: "عيد كمان مرة", english: "say it again" },
+            { hebrew: "מי מדבר עברית?", taatik: "מִין בִּיחְכִּי עִבְרִי?", arabic: "مين بيحكي عبري؟", english: "who speaks Hebrew?" },
+            { hebrew: "מי מדבר אנגלית?", taatik: "מִין בִּיחְכִּי אִנְגְלִיזִי?", arabic: "مين بيحكي انجليزي؟", english: "who speaks English?" },
+            { hebrew: "תתרגם לו", taatik: "תַרְגִ'ם-לוֹ", arabic: "ترجمله", english: "translate for him" }
+        ]
+    },
+
+    {category: "פקודות בשטח", essential: true,
+        words: [
+            { hebrew: "עצור!", taatik: "וַקֵּף!", arabic: "وقّف!", english: "stop!" },
+            { hebrew: "אל תזוז!", taatik: "לַא תִתְחַרַּכּ!", arabic: "لا تتحرك!", english: "don't move!" },
+            { hebrew: "בוא לפה!", taatik: "תַעַאל לַהוֹן!", arabic: "تعال لهون!", english: "come here!" },
+            { hebrew: "לך אחורה!", taatik: "אִרְגַ'ע לַוַרַא!", arabic: "ارجع لورا!", english: "go back!" },
+            { hebrew: "תתרחק!", taatik: "אִבְּעַד!", arabic: "ابعد!", english: "move away!" },
+            { hebrew: "הרם ידיים!", taatik: "אִרְפַע אִידֵיכּ!", arabic: "ارفع ايديك!", english: "hands up!" },
+            { hebrew: "הורד ידיים", taatik: "נַזֵּל אִידֵיכּ", arabic: "نزّل ايديك", english: "lower your hands" },
+            { hebrew: "שכב על הרצפה!", taatik: "נַאם עַל-אַרְד'!", arabic: "نام عالأرض!", english: "lie on the ground!" },
+            { hebrew: "כרע על הברכיים!", taatik: "אִרְכַּע!", arabic: "اركع!", english: "kneel!" },
+            { hebrew: "תסתובב!", taatik: "לִף / דוּר!", arabic: "لف / دور!", english: "turn around!" },
+            { hebrew: "שקט!", taatik: "אִסְכּוּת!", arabic: "اسكت!", english: "quiet!" },
+            { hebrew: "לאט לאט", taatik: "שְוַי שְוַי", arabic: "شوي شوي", english: "slowly" },
+            { hebrew: "תפתח!", taatik: "אִפְתַח!", arabic: "افتح!", english: "open!" },
+            { hebrew: "תסגור!", taatik: "סַכֵּר!", arabic: "سكّر!", english: "close!" },
+            { hebrew: "תוציא", taatik: "טַלֵּע", arabic: "طلّع", english: "take out" },
+            { hebrew: "תביא", taatik: "גִ'יבּ", arabic: "جيب", english: "bring" },
+            { hebrew: "תן לי", taatik: "אַעְטִינִי", arabic: "أعطيني", english: "give me" },
+            { hebrew: "תיכנס", taatik: "פוּת", arabic: "فوت", english: "come in / enter" },
+            { hebrew: "צא החוצה", taatik: "אֻטְלֻע בַּרַּא", arabic: "اطلع برا", english: "get out" },
+            { hebrew: "לך", taatik: "רוּח", arabic: "روح", english: "go" },
+            { hebrew: "תעשה מה שאני אומר", taatik: "אִעְמַל זַי מַא בַּקֻלַּכּ", arabic: "اعمل زي ما بقلك", english: "do as I tell you" }
+        ]
+    },
+
+    {category: "זיהוי ומסמכים", essential: true,
+        words: [
+            { hebrew: "שם", taatik: "אִסְם", arabic: "اسم", english: "name" },
+            { hebrew: "מה השם שלך?", taatik: "שוּ אִסְמַכּ?", arabic: "شو اسمك؟", english: "what's your name?" },
+            { hebrew: "שם האב", taatik: "אִסְם אַבּוּכּ", arabic: "اسم أبوك", english: "father's name" },
+            { hebrew: "שם משפחה", taatik: "אִסְם אִל-עֵילֶה", arabic: "اسم العيلة", english: "family name" },
+            { hebrew: "גיל", taatik: "עֻמֻר", arabic: "عمر", english: "age" },
+            { hebrew: "בן כמה אתה?", taatik: "אַדֵּיש עֻמְרַכּ?", arabic: "قديش عمرك؟", english: "how old are you?" },
+            { hebrew: "מאיפה אתה?", taatik: "מִן וֵין אִנְתֵ?", arabic: "من وين إنت؟", english: "where are you from?" },
+            { hebrew: "איפה אתה גר?", taatik: "וֵין סַאכֵּן?", arabic: "وين ساكن؟", english: "where do you live?" },
+            { hebrew: "כתובת", taatik: "עִנְוַאן", arabic: "عنوان", english: "address" },
+            { hebrew: "כפר", taatik: "בַּלַד / קַרְיֶה", arabic: "بلد / قرية", english: "village" },
+            { hebrew: "עיר", taatik: "מַדִינֶה", arabic: "مدينة", english: "city" },
+            { hebrew: "מחנה פליטים", taatik: "מֻח'ַיַּם", arabic: "مخيّم", english: "refugee camp" },
+            { hebrew: "דרכון", taatik: "גַ'וַאז סַפַר", arabic: "جواز سفر", english: "passport" },
+            { hebrew: "היתר", taatik: "תַצְרִיח", arabic: "تصريح", english: "permit" },
+            { hebrew: "מספר", taatik: "רַקַם / נִמְרַה", arabic: "رقم / نمرة", english: "number" },
+            { hebrew: "טלפון נייד", taatik: "גַ'וַּאל", arabic: "جوال", english: "mobile phone" },
+            { hebrew: "מספר טלפון", taatik: "נִמְרַת תִלִפוֹן", arabic: "نمرة تلفون", english: "phone number" },
+            { hebrew: "עבודה", taatik: "שֻגְ'ל", arabic: "شغل", english: "work" },
+            { hebrew: "איפה אתה עובד?", taatik: "וֵין בְּתִשְתְע'ֵל?", arabic: "وين بتشتغل؟", english: "where do you work?" },
+            { hebrew: "סטודנט", taatik: "טַאלֵבּ", arabic: "طالب", english: "student" }
+        ]
+    },
+
+    {category: "חיפוש וממצאים", essential: true,
+        words: [
+            { hebrew: "חיפוש", taatik: "תַפְתִיש", arabic: "تفتيش", english: "search" },
+            { hebrew: "תיק", taatik: "שַנְטַה", arabic: "شنطة", english: "bag" },
+            { hebrew: "כיס", taatik: "גֵ'יבֶּה", arabic: "جيبة", english: "pocket" },
+            { hebrew: "ארנק", taatik: "גִ'זְדַאן", arabic: "جزدان", english: "wallet" },
+            { hebrew: "מפתח", taatik: "מִפְתַאח", arabic: "مفتاح", english: "key" },
+            { hebrew: "מפתחות", taatik: "מַפַאתִיח", arabic: "مفاتيح", english: "keys" },
+            { hebrew: "נשק", taatik: "סִלַאח", arabic: "سلاح", english: "weapon" },
+            { hebrew: "אקדח", taatik: "מֻסַדַּס / פַרְד", arabic: "مسدس / فرد", english: "pistol" },
+            { hebrew: "רובה", taatik: "בַּארוּדֶה", arabic: "بارودة", english: "rifle" },
+            { hebrew: "תחמושת", taatik: "רַצַאץ / פַשַכּ", arabic: "رصاص / فشك", english: "ammunition" },
+            { hebrew: "סכין", taatik: "סִכִּינֶה", arabic: "سكينة", english: "knife" },
+            { hebrew: "מטען חבלה", taatik: "עַבְוֶה", arabic: "عبوة", english: "explosive device" },
+            { hebrew: "בקבוק תבערה", taatik: "מוֹלוֹטוֹף", arabic: "مولوتوف", english: "molotov cocktail" },
+            { hebrew: "אבן", taatik: "חַגַ'ר", arabic: "حجر", english: "stone" },
+            { hebrew: "זיקוקים", taatik: "מַפְרַקְעַאת", arabic: "مفرقعات", english: "fireworks" },
+            { hebrew: "מצלמה", taatik: "כַּמִירַה", arabic: "كاميرا", english: "camera" },
+            { hebrew: "סמים", taatik: "מֻח'ַדִּרַאת", arabic: "مخدرات", english: "drugs" },
+            { hebrew: "מה זה?", taatik: "שוּ הַאדַא?", arabic: "شو هادا؟", english: "what is this?" },
+            { hebrew: "של מי זה?", taatik: "לַמִין הַאדַא?", arabic: "لمين هادا؟", english: "whose is this?" },
+            { hebrew: "יש לך נשק?", taatik: "מַעַכּ סִלַאח?", arabic: "معك سلاح؟", english: "do you have a weapon?" },
+            { hebrew: "יש עוד מישהו בבית?", taatik: "פִי חַדַא תַאנִי בִּל-בֵּית?", arabic: "في حدا تاني بالبيت؟", english: "is anyone else in the house?" }
+        ]
+    },
+
+    {category: "אנשים ותפקידים", essential: true,
+        words: [
+            { hebrew: "חייל", taatik: "גֻ'נְדִי", arabic: "جندي", english: "soldier" },
+            { hebrew: "צבא", taatik: "גֵ'יש", arabic: "جيش", english: "army" },
+            { hebrew: "שוטר", taatik: "שֻרְטִי", arabic: "شرطي", english: "police officer" },
+            { hebrew: "משטרה", taatik: "שֻרְטַה", arabic: "شرطة", english: "police" },
+            { hebrew: "גבר", taatik: "זַלַמֶה", arabic: "زلمة", english: "man" },
+            { hebrew: "אישה", taatik: "מַרַה / סִתּ", arabic: "مرة / ست", english: "woman" },
+            { hebrew: "ילדים", taatik: "וְלַאד", arabic: "ولاد", english: "children" },
+            { hebrew: "זקן", taatik: "ח'ִתְיַאר", arabic: "ختيار", english: "old man" },
+            { hebrew: "זקנה", taatik: "ח'ִתְיַארַה", arabic: "ختيارة", english: "old woman" },
+            { hebrew: "בעל הבית", taatik: "צַאחֵבּ אִל-בֵּית", arabic: "صاحب البيت", english: "homeowner" },
+            { hebrew: "שכן", taatik: "גַ'אר", arabic: "جار", english: "neighbor" },
+            { hebrew: "מוכתר", taatik: "מֻח'ְתַאר", arabic: "مختار", english: "village head (mukhtar)" },
+            { hebrew: "רופא", taatik: "דַּכְּתוֹר", arabic: "دكتور", english: "doctor" },
+            { hebrew: "נהג", taatik: "שוֹפֵיר / סַוַּאק", arabic: "شوفير / سواق", english: "driver" },
+            { hebrew: "נוסע", taatik: "רַאכֵּבּ", arabic: "راكب", english: "passenger" },
+            { hebrew: "מבוקש", taatik: "מַטְלוּבּ", arabic: "مطلوب", english: "wanted person" },
+            { hebrew: "עציר", taatik: "מֻעְתַקַל", arabic: "معتقل", english: "detainee" },
+            { hebrew: "חבר", taatik: "צַאחֵבּ", arabic: "صاحب", english: "friend" }
+        ]
+    },
+
+    {category: "מבנה הבית", essential: true,
+        words: [
+            { hebrew: "חדר", taatik: "אוֹדַה / עֻ'רְפֶה", arabic: "أوضة / غرفة", english: "room" },
+            { hebrew: "חדר שינה", taatik: "אוֹדַת נוֹם", arabic: "أوضة نوم", english: "bedroom" },
+            { hebrew: "סלון", taatik: "צַאלוֹן", arabic: "صالون", english: "living room" },
+            { hebrew: "מטבח", taatik: "מַטְבַּח'", arabic: "مطبخ", english: "kitchen" },
+            { hebrew: "גג", taatik: "סַטְח", arabic: "سطح", english: "roof" },
+            { hebrew: "קומה", taatik: "טַאבֶּק", arabic: "طابق", english: "floor (storey)" },
+            { hebrew: "מדרגות", taatik: "דַּרַג'", arabic: "درج", english: "stairs" },
+            { hebrew: "מרתף", taatik: "קַבּוּ", arabic: "قبو", english: "basement" },
+            { hebrew: "חצר", taatik: "חוֹש / סַאחַה", arabic: "حوش / ساحة", english: "yard" },
+            { hebrew: "שער", taatik: "בַּוַּאבֶּה", arabic: "بوابة", english: "gate" },
+            { hebrew: "חלון", taatik: "שֻבַּאכּ", arabic: "شباك", english: "window" },
+            { hebrew: "קיר", taatik: "חֵיט", arabic: "حيط", english: "wall" },
+            { hebrew: "מחסן", taatik: "מַח'ְזַן", arabic: "مخزن", english: "storeroom" },
+            { hebrew: "מרפסת", taatik: "בַּרַנְדַה", arabic: "برندة", english: "balcony" }
+        ]
+    },
+
+    {category: "רכב ומחסום", essential: true,
+        words: [
+            { hebrew: "מחסום", taatik: "מַחְסוֹם / חַאגִ'ז", arabic: "محسوم / حاجز", english: "checkpoint" },
+            { hebrew: "מנוע", taatik: "מוֹטוֹר", arabic: "موتور", english: "engine" },
+            { hebrew: "תא מטען", taatik: "שַנְטַת אִל-סַיַּארַה", arabic: "شنطة السيارة", english: "trunk" },
+            { hebrew: "מכסה מנוע", taatik: "כַּבּוּת", arabic: "كبوت", english: "hood" },
+            { hebrew: "לוחית רישוי", taatik: "נִמְרַת אִל-סַיַּארַה", arabic: "نمرة السيارة", english: "license plate" },
+            { hebrew: "רישיון רכב", taatik: "רֻח'ְצַת אִל-סַיַּארַה", arabic: "رخصة السيارة", english: "vehicle registration" },
+            { hebrew: "מפתח רכב", taatik: "מִפְתַאח אִל-סַיַּארַה", arabic: "مفتاح السيارة", english: "car key" },
+            { hebrew: "דלק", taatik: "בַּנְזִין", arabic: "بنزين", english: "fuel" },
+            { hebrew: "צמיג", taatik: "דוּלַאבּ", arabic: "دولاب", english: "tire" },
+            { hebrew: "תכבה את המנוע!", taatik: "טַפִּי אִל-מוֹטוֹר!", arabic: "طفّي الموتور!", english: "turn off the engine!" },
+            { hebrew: "תדליק את האור!", taatik: "צַוִּי אִל-צַו!", arabic: "ضوّي الضو!", english: "turn on the light!" },
+            { hebrew: "תפתח את החלון!", taatik: "אִפְתַח אִל-שֻבַּאכּ!", arabic: "افتح الشباك!", english: "open the window!" },
+            { hebrew: "כל הנוסעים לרדת!", taatik: "כֻּל אִר-רֻכַּאבּ יִנְזְלוּ!", arabic: "كل الركاب ينزلوا!", english: "all passengers get out!" }
         ]
     },
 

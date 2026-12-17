@@ -1,264 +1,83 @@
 .SearchFilter {
-    margin: 1.5rem 0;
+    width: 100%;
     display: flex;
     justify-content: center;
-    padding: 0 1rem;
 }
 
 .SearchFilter__container {
     position: relative;
     width: 100%;
-    max-width: 400px;
+    max-width: 560px;
 }
 
 .SearchFilter__input {
     width: 100%;
-    padding: 10px 45px 10px 15px;
-    border: 2px solid #e0e0e0;
-    border-radius: 20px;
-    font-size: 0.9rem;
-    background: white;
-    transition: all 0.3s ease;
+    min-height: 52px;
+    padding: 0.75rem 3rem 0.75rem 3rem;
+    border: 2px solid #c9c1a8;
+    border-radius: 14px;
+    background: #ffffff;
+    color: #1d2216;
+    font-family: inherit;
+    font-size: 1.1rem;
     direction: rtl;
     text-align: right;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-    box-sizing: border-box;
+    box-shadow: 0 2px 8px rgba(29, 34, 22, 0.08);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+/* the browser's own clear button duplicates ours */
+.SearchFilter__input::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
 }
 
 .SearchFilter__input:focus {
-    outline: none;
-    border-color: #2196f3;
-    box-shadow: 0 4px 20px rgba(33, 150, 243, 0.3);
-    transform: translateY(-1px);
+    border-color: #4b5d2c;
+    box-shadow: 0 0 0 4px rgba(75, 93, 44, 0.18);
 }
 
 .SearchFilter__input::placeholder {
-    color: #999;
-    font-style: italic;
+    color: #6b6f62;
 }
 
 .SearchFilter__icon {
     position: absolute;
-    left: 12px;
+    right: 1rem;
     top: 50%;
     transform: translateY(-50%);
+    color: #4b5d2c;
     font-size: 1.1rem;
-    color: #666;
     pointer-events: none;
 }
 
 .SearchFilter__clear {
     position: absolute;
-    left: 40px;
+    left: 0.5rem;
     top: 50%;
     transform: translateY(-50%);
-    background: #f44336;
-    color: white;
-    border: none;
-    border-radius: 50%;
-    width: 22px;
-    height: 22px;
-    font-size: 12px;
-    cursor: pointer;
-    display: flex;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    transition: all 0.3s ease;
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 10px;
+    background: #ece7d9;
+    color: #34421f;
+    font-size: 1rem;
+    cursor: pointer;
 }
 
 .SearchFilter__clear:hover {
-    background: #d32f2f;
-    transform: translateY(-50%) scale(1.1);
-}
-
-/* אנימציה */
-.SearchFilter {
-    animation: slideInFromTop 0.6s ease-out;
-}
-
-@keyframes slideInFromTop {
-    from {
-        opacity: 0;
-        transform: translateY(-20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* רספונסיביות משופרת למובייל */
-@media (max-width: 768px) {
-    .SearchFilter {
-        margin: 1rem 0;
-        padding: 0 0.5rem;
-    }
-    
-    .SearchFilter__container {
-        max-width: 100%;
-    }
-    
-    .SearchFilter__input {
-        padding: 8px 40px 8px 12px;
-        font-size: 0.85rem;
-        border-radius: 18px;
-    }
-    
-    .SearchFilter__icon {
-        left: 10px;
-        font-size: 1rem;
-    }
-    
-    .SearchFilter__clear {
-        left: 35px;
-        width: 20px;
-        height: 20px;
-        font-size: 11px;
-    }
+    background: #ddd6c3;
 }
 
 @media (max-width: 480px) {
-    .SearchFilter {
-        margin: 0.8rem 0;
-        padding: 0 0.3rem;
-    }
-    
     .SearchFilter__input {
-        padding: 7px 35px 7px 10px;
-        font-size: 0.8rem;
-        border-radius: 15px;
-    }
-    
-    .SearchFilter__input::placeholder {
-        font-size: 0.8rem;
-    }
-    
-    .SearchFilter__icon {
-        left: 8px;
-        font-size: 0.9rem;
-    }
-    
-    .SearchFilter__clear {
-        left: 30px;
-        width: 18px;
-        height: 18px;
-        font-size: 10px;
-    }
-}
-
-@media (max-width: 360px) {
-    .SearchFilter {
-        padding: 0 0.2rem;
-    }
-    
-    .SearchFilter__input {
-        padding: 6px 32px 6px 8px;
-        font-size: 0.75rem;
-    }
-    
-    .SearchFilter__input::placeholder {
-        font-size: 0.75rem;
-    }
-    
-    .SearchFilter__icon {
-        left: 6px;
-        font-size: 0.85rem;
-    }
-    
-    .SearchFilter__clear {
-        left: 28px;
-        width: 16px;
-        height: 16px;
-        font-size: 9px;
-    }
-}
-
-/* טאבלט - 651px עד 900px */
-@media (min-width: 651px) and (max-width: 900px) {
-    .SearchFilter {
-        margin: 1.8rem 0;
-        padding: 0 1.5rem;
-    }
-    
-    .SearchFilter__container {
-        max-width: 500px;
-    }
-    
-    .SearchFilter__input {
-        padding: 12px 50px 12px 18px;
-        border-radius: 22px;
+        min-height: 48px;
         font-size: 1rem;
-    }
-    
-    .SearchFilter__icon {
-        left: 12px;
-        font-size: 1.1rem;
-    }
-    
-    .SearchFilter__clear {
-        left: 35px;
-        width: 20px;
-        height: 20px;
-        font-size: 11px;
-    }
-}
-
-/* דסקטופ קטן - 901px עד 1200px */
-@media (min-width: 901px) and (max-width: 1200px) {
-    .SearchFilter {
-        margin: 2rem 0;
-        padding: 0 2rem;
-    }
-    
-    .SearchFilter__container {
-        max-width: 600px;
-    }
-    
-    .SearchFilter__input {
-        padding: 14px 55px 14px 20px;
-        border-radius: 25px;
-        font-size: 1.1rem;
-    }
-    
-    .SearchFilter__icon {
-        left: 15px;
-        font-size: 1.2rem;
-    }
-    
-    .SearchFilter__clear {
-        left: 40px;
-        width: 22px;
-        height: 22px;
-        font-size: 12px;
-    }
-}
-
-/* דסקטופ גדול - מעל 1200px */
-@media (min-width: 1201px) {
-    .SearchFilter {
-        margin: 2.5rem 0;
-        padding: 0 2.5rem;
-    }
-    
-    .SearchFilter__container {
-        max-width: 700px;
-    }
-    
-    .SearchFilter__input {
-        padding: 16px 60px 16px 22px;
-        border-radius: 28px;
-        font-size: 1.2rem;
-    }
-    
-    .SearchFilter__icon {
-        left: 18px;
-        font-size: 1.3rem;
-    }
-    
-    .SearchFilter__clear {
-        left: 45px;
-        width: 24px;
-        height: 24px;
-        font-size: 14px;
     }
 }
