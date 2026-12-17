@@ -1,6 +1,6 @@
 import './Hero.css'
-import { motion, useInView } from 'framer-motion'
-import type { Variants } from 'framer-motion'
+import { motion, useInView } from 'motion/react'
+import type { Variants } from 'motion/react'
 import { useRef } from 'react'
 
 /*interface IHeroProps {

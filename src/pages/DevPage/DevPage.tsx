@@ -1,4 +1,4 @@
-import { Link } from 'react-router'
+import { Link } from 'react-router-dom'
 import DeveloperCard from '../../components/DeveloperCard/DeveloperCard'
 import Title from '../../components/Title/Title'
 import './DevPage.css'

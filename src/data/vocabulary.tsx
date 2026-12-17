@@ -12,17 +12,17 @@ export const vocabulary = [
             { hebrew: "ספה", taatik: "כַּנַבֶּה", arabic: "كنبة", english: "sofa / couch" },
             { hebrew: "מנורה", taatik: "לַמְבָּה", arabic: "لمبة", english: "lamp / lightbulb" },
             { hebrew: "וילון", taatik: "בַּרְדֶּה", arabic: "بردة", english: "curtain" },
-            { hebrew: "שטיח", taatik: "סַגַّ'אדֶה", arabic: "سجادة", english: "carpet" },
-            { hebrew: "מקרר", taatik: "תַלַّאגֶ'ה", arabic: "تلاجة", english: "fridge" },
+            { hebrew: "שטיח", taatik: "סַגַּ'אדֶה", arabic: "سجادة", english: "carpet" },
+            { hebrew: "מקרר", taatik: "תַלַּאגֶ'ה", arabic: "تلاجة", english: "fridge" },
             { hebrew: "תנור", taatik: "פֻרְן", arabic: "فرن", english: "oven" },
             { hebrew: "כיריים", taatik: "עַ'אז", arabic: "غاز", english: "gas stove" },
             { hebrew: "מיקרוגל", taatik: "מַיְכְּרוֹוֵוִיף", arabic: "مايكروويف", english: "microwave" },
             { hebrew: "קומקום", taatik: "אִבְּרִיק", arabic: "إبريق", english: "kettle" },
             { hebrew: "טלוויזיה", taatik: "תַלְפֶזְיוֹן", arabic: "تلفزيون", english: "television" },
             { hebrew: "מחשב", taatik: "כּוֹמְפְּיוּטֵר", arabic: "كمبيوتر", english: "computer" },
-            { hebrew: "מכונת כביסה", taatik: "עַ'ַסַّאלֶה", arabic: "غسالة", english: "washing machine" },
+            { hebrew: "מכונת כביסה", taatik: "עַ'ַסַּאלֶה", arabic: "غسالة", english: "washing machine" },
             { hebrew: "מראה", taatik: "מִרְיַאיֶה", arabic: "مراية", english: "mirror" },
-            { hebrew: "שירותים", taatik: "חַמַّאם", arabic: "حمّام", english: "bathroom / toilet" },
+            { hebrew: "שירותים", taatik: "חַמַּאם", arabic: "حمّام", english: "bathroom / toilet" },
             { hebrew: "כיור", taatik: "מַעְ'סַלֶה", arabic: "مغسلة", english: "sink" }
         ]
     },
@@ -67,7 +67,7 @@ export const vocabulary = [
             { hebrew: "בבקשה", taatik: "תְפַדְ'ל", arabic: "تفضل", english: "please / go ahead" },
             { hebrew: "כן", taatik: "אַיְוַה", arabic: "ايوه", english: "yes" },
             { hebrew: "לא", taatik: "לַא", arabic: "لا", english: "no" },
-            { hebrew: "עכשיו", taatik: "הַלַّא", arabic: "هلا", english: "now" },
+            { hebrew: "עכשיו", taatik: "הַלַּא", arabic: "هلا", english: "now" },
             { hebrew: "מהר", taatik: "בִּסִרְעַה", arabic: "بسرعة", english: "quickly" },
             { hebrew: "שב", taatik: "אֻקְעֻד", arabic: "اقعد", english: "sit down" },
             { hebrew: "קום", taatik: "קֻום", arabic: "قوم", english: "stand up" },
@@ -104,7 +104,7 @@ export const vocabulary = [
             { hebrew: "שלוש", taatik: "תַלַאתֵה", arabic: "تلاتة", english: "three" },
             { hebrew: "ארבע", taatik: "אַרְבַּעַה", arabic: "أربعة", english: "four" },
             { hebrew: "חמש", taatik: "חַמְסַה", arabic: "خمسة", english: "five" },
-            { hebrew: "שש", taatik: "סִתֵّה", arabic: "ستة", english: "six" },
+            { hebrew: "שש", taatik: "סִתֵּה", arabic: "ستة", english: "six" },
             { hebrew: "שבע", taatik: "סַבַּעַה", arabic: "سبعة", english: "seven" },
             { hebrew: "שמונה", taatik: "תַמַנְיֵה", arabic: "تمانية", english: "eight" },
             { hebrew: "תשע", taatik: "תִסְעַה", arabic: "تسعة", english: "nine" },
@@ -115,7 +115,7 @@ export const vocabulary = [
             { hebrew: "שלוש עשרה", taatik: "תַלַתַעַש", arabic: "تلتعش", english: "thirteen" },
             { hebrew: "ארבע עשרה", taatik: "אַרְבַּעְתַעַש", arabic: "أربعتعش", english: "fourteen" },
             { hebrew: "חמש עשרה", taatik: "חַמְסְתַעַש", arabic: "خمستعش", english: "fifteen" },
-            { hebrew: "שש עשרה", taatik: "סִתַّעַש", arabic: "ستعش", english: "sixteen" },
+            { hebrew: "שש עשרה", taatik: "סִתַּעַש", arabic: "ستعش", english: "sixteen" },
             { hebrew: "שבע עשרה", taatik: "סַבַּעְתַעַש", arabic: "سبعتعش", english: "seventeen" },
             { hebrew: "שמונה עשרה", taatik: "תַמַנְתַעַש", arabic: "تممنتعش", english: "eighteen" },
             { hebrew: "תשע עשרה", taatik: "תִסְעַתַעַש", arabic: "تسعتعش", english: "nineteen" },
@@ -126,7 +126,7 @@ export const vocabulary = [
             { hebrew: "עשרים ושלוש", taatik: "תַלַאתֵה וְעִשְרִין", arabic: "تلاتة وعشرين", english: "twenty-three" },
             { hebrew: "עשרים וארבע", taatik: "אַרְבַּעַה וְעִשְרִין", arabic: "أربعة وعشرين", english: "twenty-four" },
             { hebrew: "עשרים וחמש", taatik: "חַמְסַה וְעִשְרִין", arabic: "خمسة وعشرين", english: "twenty-five" },
-            { hebrew: "עשרים ושש", taatik: "סִתֵّה וְעִשְרִין", arabic: "ستة وعشرين", english: "twenty-six" },
+            { hebrew: "עשרים ושש", taatik: "סִתֵּה וְעִשְרִין", arabic: "ستة وعشرين", english: "twenty-six" },
             { hebrew: "עשרים ושבע", taatik: "סַבַּעַה וְעִשְרִין", arabic: "سبعة وعشرين", english: "twenty-seven" },
             { hebrew: "עשרים ושמונה", taatik: "תַמַנְיֵה וְעִשְרִין", arabic: "تمانية وعشرين", english: "twenty-eight" },
             { hebrew: "עשרים ותשע", taatik: "תִסְעַה וְעִשְרִין", arabic: "تسعة وعشرين", english: "twenty-nine" },
@@ -138,7 +138,7 @@ export const vocabulary = [
             { hebrew: "שבעים", taatik: "סַבְּעִין", arabic: "سبعين", english: "seventy" },
             { hebrew: "שמונים", taatik: "תַמַאנִין", arabic: "تمانين", english: "eighty" },
             { hebrew: "תשעים", taatik: "תִסְעִין", arabic: "تسعين", english: "ninety" },
-            { hebrew: "מאה", taatik: "מִיֶّה", arabic: "مية", english: "one hundred" },
+            { hebrew: "מאה", taatik: "מִיֶּה", arabic: "مية", english: "one hundred" },
             
             { hebrew: "מאתיים", taatik: "מִיתֵין", arabic: "ميتين", english: "two hundred" },
             { hebrew: "שלוש מאות", taatik: "תַלַאת מִיֶּה", arabic: "تلات ميه", english: "three hundred" },
@@ -159,7 +159,7 @@ export const vocabulary = [
             { hebrew: "מזרח", taatik: "שַרְאֵק", arabic: "شرق", english: "east" },
             { hebrew: "מערב", taatik: "עַ'רְבּ", arabic: "غرب", english: "west" },
 
-            { hebrew: "קדימה", taatik: "לְקוּדָّאם", arabic: "لقدّام", english: "forward" },
+            { hebrew: "קדימה", taatik: "לְקוּדָּאם", arabic: "لقدّام", english: "forward" },
             { hebrew: "אחורה", taatik: "לוּרַא", arabic: "لورا", english: "backward" },
             { hebrew: "למעלה", taatik: "לְפוֹק", arabic: "لفوق", english: "up" },
             { hebrew: "למטה", taatik: "לְתַחֵת", arabic: "لتحت", english: "down" },
@@ -167,10 +167,10 @@ export const vocabulary = [
             { hebrew: "ימינה", taatik: "יַמִין", arabic: "عاليمين", english: "to the right" },
             { hebrew: "שמאלה", taatik: "יַסַאר", arabic: "عاليسار", english: "to the left" },
 
-            { hebrew: "בצד ימין", taatik: "בִּגִ׳ّאןֵב אִל־יַמִין", arabic: "بجانب اليمين", english: "on the right side" },
-            { hebrew: "בצד שמאל", taatik: "בִּגִ׳ّאןֵב אִל־יַסַאר", arabic: "بجانب اليسار", english: "on the left side" },
+            { hebrew: "בצד ימין", taatik: "בִּגִ׳ּאןֵב אִל־יַמִין", arabic: "بجانب اليمين", english: "on the right side" },
+            { hebrew: "בצד שמאל", taatik: "בִּגִ׳ּאןֵב אִל־יַסַאר", arabic: "بجانب اليسار", english: "on the left side" },
 
-            { hebrew: "כיוון", taatik: "אִתִّיגַ'ה", arabic: "اتجاه", english: "direction" },
+            { hebrew: "כיוון", taatik: "אִתִּיגַ'ה", arabic: "اتجاه", english: "direction" },
             { hebrew: "אמצע", taatik: "וַסֶט", arabic: "وسط", english: "middle / center" },
 
             { hebrew: "המרכז", taatik: "אִל־וַסֶט", arabic: "الوسط", english: "the center" },
@@ -191,7 +191,7 @@ export const vocabulary = [
             { hebrew: "לפני", taatik: "קַבֶּל", arabic: "قبل", english: "before / in front of" },
             { hebrew: "אחרי", taatik: "בַּעְד", arabic: "بعد", english: "after" },
             { hebrew: "בתוך", taatik: "גֻּוַּאת", arabic: "جوات", english: "inside" },
-            { hebrew: "מחוץ ל", taatik: "בַּרַّא", arabic: "برا", english: "outside of" }
+            { hebrew: "מחוץ ל", taatik: "בַּרַּא", arabic: "برا", english: "outside of" }
         ]
     },
 
@@ -257,19 +257,19 @@ export const vocabulary = [
 
     {category: "כלי תחבורה",
         words: [
-            { hebrew: "מכונית", taatik: "סַיַّארַה", arabic: "سيارة", english: "car" },
+            { hebrew: "מכונית", taatik: "סַיַּארַה", arabic: "سيارة", english: "car" },
             { hebrew: "אוטובוס", taatik: "בַּּאס", arabic: "باص", english: "bus" },
             { hebrew: "מונית", taatik: "תַכְּסִי", arabic: "تكسي", english: "taxi" },
-            { hebrew: "רכב צבאי", taatik: "סַיַّארַה עַסְכַּרִיֶּה", arabic: "سيارة عسكرية", english: "military vehicle" },
+            { hebrew: "רכב צבאי", taatik: "סַיַּארַה עַסְכַּרִיֶּה", arabic: "سيارة عسكرية", english: "military vehicle" },
             { hebrew: "אופנוע", taatik: "מֻטוֹר", arabic: "موتور", english: "motorcycle" },
             { hebrew: "אופניים", taatik: "בִּסְכְלֵיט", arabic: "بسكليت", english: "bicycle" },
-            { hebrew: "משאית", taatik: "סַّאח'נֶה", arabic: "سَّاخْنِة", english: "truck" },
+            { hebrew: "משאית", taatik: "שַאחְנֶה", arabic: "شاحنة", english: "truck" },
             { hebrew: "אמבולנס", taatik: "אַמְבּוּלַנְס", arabic: "أمبولانس", english: "ambulance" },
-            { hebrew: "רכב פרטי", taatik: "סַיַّארַה שַחְסִיֶּה", arabic: "سيارة شخصية", english: "private vehicle" },
+            { hebrew: "רכב פרטי", taatik: "סַיַּארַה שַחְסִיֶּה", arabic: "سيارة شخصية", english: "private vehicle" },
             { hebrew: "רכבת", taatik: "קִטַאר", arabic: "قطار", english: "train" },
-            { hebrew: "מטוס", taatik: "טַיַّארַה", arabic: "طيارة", english: "airplane" },
+            { hebrew: "מטוס", taatik: "טַיַּארַה", arabic: "طيارة", english: "airplane" },
             { hebrew: "סירה", taatik: "זַוְרַאק", arabic: "زورق", english: "boat" },
-            { hebrew: "מסוק", taatik: "טַיַّארַה הֵלִיקוֹפְּטֶר", arabic: "طيارة هليكوبتر", english: "helicopter" },
+            { hebrew: "מסוק", taatik: "טַיַּארַה הֵלִיקוֹפְּטֶר", arabic: "طيارة هليكوبتر", english: "helicopter" },
             { hebrew: "טנק", taatik: "דַּבַּאבֶּה", arabic: "دبابة", english: "tank" },
             { hebrew: "טרקטור", taatik: "טְרַאכְּטוֹר", arabic: "تراكتور", english: "tractor" }
         ]
@@ -279,19 +279,19 @@ export const vocabulary = [
         category: "חלקי גוף",
         words: [
             { hebrew: "ראש", taatik: "רַאס", arabic: "راس", english: "head" },
-            { hebrew: "פנים", taatik: "וְجְה", arabic: "وجه", english: "face" },
+            { hebrew: "פנים", taatik: "וַג'ְה", arabic: "وجه", english: "face" },
             { hebrew: "עין", taatik: "עֵין", arabic: "عين", english: "eye" },
             { hebrew: "אף", taatik: "אֻנְפ", arabic: "أنف", english: "nose" },
-            { hebrew: "פה", taatik: "פִּיّ", arabic: "فم", english: "mouth" },
-            { hebrew: "אוזן", taatik: "דַ'נֶה", arabic: "دَانِة", english: "ear" },
-            { hebrew: "שן", taatik: "סַנֶה", arabic: "سَانِة", english: "tooth" },
+            { hebrew: "פה", taatik: "פִּיּ", arabic: "فم", english: "mouth" },
+            { hebrew: "אוזן", taatik: "דֵינֶה", arabic: "دينة", english: "ear" },
+            { hebrew: "שן", taatik: "סִן", arabic: "سنّ", english: "tooth" },
             { hebrew: "צוואר", taatik: "רַקַבֶּה", arabic: "رقبة", english: "neck" },
-            { hebrew: "כתף", taatik: "כַּתֵّף", arabic: "كتف", english: "shoulder" },
-            { hebrew: "יד", taatik: "יַדّ", arabic: "يدّ", english: "hand / arm" },
+            { hebrew: "כתף", taatik: "כַּתֵּף", arabic: "كتف", english: "shoulder" },
+            { hebrew: "יד", taatik: "יַדּ", arabic: "يدّ", english: "hand / arm" },
             { hebrew: "אצבע", taatik: "אִסְבַּעַה", arabic: "إصبع", english: "finger" },
-            { hebrew: "לב", taatik: "קַלְבּּ / לִבּّ", arabic: "قلب / لبّ", english: "heart" },
+            { hebrew: "לב", taatik: "קַלְבּ / לִבּ", arabic: "قلب / لبّ", english: "heart" },
             { hebrew: "בטן", taatik: "בַּטֶן / מַעִידֶה", arabic: "بطن / معدة", english: "stomach" },
-            { hebrew: "רגל", taatik: "רִגְלّ / סַاק", arabic: "رجل / ساقّ", english: "leg" }
+            { hebrew: "רגל", taatik: "רִגְל / סַאק", arabic: "رجل / ساق", english: "leg" }
         ]
     },
 

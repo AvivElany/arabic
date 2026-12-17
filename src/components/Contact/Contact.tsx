@@ -54,25 +54,13 @@ export default function Contact() {
         message: ''
     });
 
-    const [errors, setErrors] = useState({
-        name: '',
-        phone: '',
-        email: '',
-        message: ''
-    });
-
     const [isSent, setIsSent] = useState(false);
     const [isError, setIsError] = useState(false);
     const [loading, setLoading] = useState(false);
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         const { name, value } = e.target;
-        setFormData({ ...formData, [name]: value });
-        
-        // Clear error when user starts typing
-        if (errors[name as keyof typeof errors]) {
-            setErrors({ ...errors, [name]: '' });
-        }
+        setFormData(prev => ({ ...prev, [name]: value }));
     };
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -179,7 +167,7 @@ export default function Contact() {
                     className='Contact-form' 
                     onSubmit={handleSubmit} 
                     role="form" 
-                    aria-labelledby="contact-heading"
+                    aria-label="טופס צור קשר"
                     initial={{ opacity: 0, y: 40 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ 
@@ -207,18 +195,11 @@ export default function Contact() {
                             name="name"
                             required
                             aria-required="true"
-                            aria-describedby="name-error"
-                            aria-invalid={errors.name ? "true" : "false"}
                             disabled={loading}
                             value={formData.name}
                             onChange={handleChange}
                             placeholder="הכנס את שמך המלא"
                         />
-                        {errors.name && (
-                            <div id="name-error" role="alert" aria-live="polite" className="error-message">
-                                {errors.name}
-                            </div>
-                        )}
                     </motion.div>
 
                     <motion.div
@@ -240,18 +221,11 @@ export default function Contact() {
                             name="phone"
                             required
                             aria-required="true"
-                            aria-describedby="phone-error"
-                            aria-invalid={errors.phone ? "true" : "false"}
                             disabled={loading}
                             value={formData.phone}
                             onChange={handleChange}
                             placeholder="050-1234567"
                         />
-                        {errors.phone && (
-                            <div id="phone-error" role="alert" aria-live="polite" className="error-message">
-                                {errors.phone}
-                            </div>
-                        )}
                     </motion.div>
 
                     <motion.div
@@ -273,18 +247,11 @@ export default function Contact() {
                             name="email"
                             required
                             aria-required="true"
-                            aria-describedby="email-error"
-                            aria-invalid={errors.email ? "true" : "false"}
                             disabled={loading}
                             value={formData.email}
                             onChange={handleChange}
                             placeholder="example@email.com"
                         />
-                        {errors.email && (
-                            <div id="email-error" role="alert" aria-live="polite" className="error-message">
-                                {errors.email}
-                            </div>
-                        )}
                     </motion.div>
 
                     <motion.div
@@ -305,18 +272,11 @@ export default function Contact() {
                             name="message"
                             required
                             aria-required="true"
-                            aria-describedby="message-error"
-                            aria-invalid={errors.message ? "true" : "false"}
                             disabled={loading}
                             value={formData.message}
                             onChange={handleChange}
                             placeholder="כתוב כאן את הודעתך..."
                         />
-                        {errors.message && (
-                            <div id="message-error" role="alert" aria-live="polite" className="error-message">
-                                {errors.message}
-                            </div>
-                        )}
                     </motion.div>
 
                     <motion.button
@@ -325,7 +285,6 @@ export default function Contact() {
                         whileInView="visible"
                         viewport={{ once: true }}
                         type="submit"
-                        aria-describedby="submit-help"
                         disabled={loading}
                     >
                         {loading ? 'שולח...' : 'שלח הודעה'}

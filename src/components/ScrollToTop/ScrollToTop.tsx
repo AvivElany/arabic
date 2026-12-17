@@ -1,4 +1,4 @@
-import React from 'react';
+import { useEffect, useState } from 'react';
 import './ScrollToTop.css';
 
 interface ScrollToTopButtonProps {
@@ -6,20 +6,15 @@ interface ScrollToTopButtonProps {
 }
 
 export default function ScrollToTopButton({ showBelow = 300 }: ScrollToTopButtonProps) {
-    const [show, setShow] = React.useState(false);
+    const [show, setShow] = useState(false);
 
-    React.useEffect(() => {
-        const handleScroll = () => {
-        if (window.pageYOffset > showBelow) {
-            if (!show) setShow(true);
-        } else {
-            if (show) setShow(false);
-        }
-    };
+    useEffect(() => {
+        const handleScroll = () => setShow(window.scrollY > showBelow);
 
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-    }, [show, showBelow]);
+        handleScroll();
+        window.addEventListener('scroll', handleScroll, { passive: true });
+        return () => window.removeEventListener('scroll', handleScroll);
+    }, [showBelow]);
 
     const handleClick = () => {
         window.scrollTo({ top: 0, behavior: 'smooth' });

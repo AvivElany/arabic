@@ -20,7 +20,7 @@ export const mashtuba = [
     { hebrew: "הרכב הזה גנוב!", taatik: "אַל-סַיַּארַה הַאדִי מַסְרוּקַה!", arabic: "السَّيَّارَة هَادِي مَسْرُوقَة!", english: "El-sayyara hadi masruqa!" },
     { hebrew: "סע איתי לכניסה לכפר!", taatik: "סַאפֵר מַעִי עַל-מַדְחַל אַל-בַלַד!", arabic: "سَافِرْ مَعِي عَالْمَدْخَل الْبَلَد!", english: "Safer ma'i 'al-madkhal el-balad!" },
     { hebrew: "תרד מהרכב!", taatik: "אִנְזִל מִין אַל-סַיַּארַה!", arabic: "اِنْزِلْ مِنْ السَّيَّارَة!", english: "Inzil min el-sayyara!" },
-    { hebrew: "תישאר ברכב!", taatik: "בַקַא פִי אַל-סַיַּארַה!", arabic: "بَقَى فِي السَّيَّارَة!", english: "Baqa fi el-sayyara!" },
-    { hebrew: "לא מותר לעבור!", taatik: "מַמְנוּעַ אַל-עֻבּוּר!", arabic: "مَمْنُوعْ الْעُبُورْ!", english: "Mamnu' el-'ubur!" },
+    { hebrew: "תישאר ברכב!", taatik: "חַלִּיכּ בִּל-סַיַּארַה!", arabic: "خَلِّيكْ بِالسَّيَّارَة!", english: "Khallik bil-sayyara!" },
+    { hebrew: "לא מותר לעבור!", taatik: "מַמְנוּעַ אַל-עֻבּוּר!", arabic: "مَمْنُوعْ الْعُبُورْ!", english: "Mamnu' el-'ubur!" },
     { hebrew: "יש פה סכנה!", taatik: "פִי חַטַר הוֹן!", arabic: "فِي خَطَرْ هون!", english: "Fi khatar hon!" }
 ]

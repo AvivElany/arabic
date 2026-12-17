@@ -1,35 +1,29 @@
 import './SayHallo.css'
 import { useState, useEffect, useRef } from 'react'
-import { motion, useInView } from 'framer-motion'
+import { motion, useInView } from 'motion/react'
 
-/*interface ISayHalloProps {
-
-}*/
+const MAIN_TEXT = 'אַהְלַן וַסַהְלַן';
 
 export default function SayHallo(/*props: ISayHalloProps*/) {
     const ref = useRef(null);
     const isInView = useInView(ref, { once: false, amount: 0.3 });
     const [displayedText, setDisplayedText] = useState('');
-    const [showCursor, setShowCursor] = useState(true);
-    const mainText = 'אַהְלַן וַסַהְלַן';
-    
+
     useEffect(() => {
         if (isInView) {
             // Reset animation when component comes into view
             setDisplayedText('');
-            setShowCursor(true);
-            
+
             let index = 0;
             const timer = setInterval(() => {
-                if (index <= mainText.length) {
-                    setDisplayedText(mainText.slice(0, index));
-                    index++;
-                }
+                setDisplayedText(MAIN_TEXT.slice(0, index));
+                index++;
+                if (index > MAIN_TEXT.length) clearInterval(timer);
             }, 150); // מהירות הקלדה - 150ms בין כל אות
 
             return () => clearInterval(timer);
         }
-    }, [isInView, mainText]);
+    }, [isInView]);
 
     return (
         <motion.div 
@@ -42,8 +36,9 @@ export default function SayHallo(/*props: ISayHalloProps*/) {
             <img 
                 src="/picture/symbol_black.jpg" 
                 className="symbol"
+                alt='סמל הפק"ל'
             />
-            <h1 className={showCursor ? 'typing-animation' : ''}>
+            <h1 className='typing-animation'>
                 {displayedText}
             </h1>
         </motion.div>

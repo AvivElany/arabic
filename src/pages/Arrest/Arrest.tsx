@@ -1,4 +1,3 @@
-import { useEffect } from 'react'
 import './Arrest.css'
 import Title from '../../components/Title/Title';
 import Summary from '../../components/Summary/Summary';
@@ -10,11 +9,6 @@ import { arrest } from '../../data/arrest';
 }*/
 
 export default function Arrest(/*props: IArrestProps*/) {
-
-    useEffect(() => {
-        
-
-    }, []);
 
     return (
         <div className='Arrest'>

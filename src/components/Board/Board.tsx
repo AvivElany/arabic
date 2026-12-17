@@ -1,8 +1,16 @@
 import './Board.css'
 import Sentence from '../Sentence/Sentence';
 
+export interface ISentenceData {
+    hebrew: string;
+    taatik: string;
+    arabic: string;
+    english?: string;
+    notice?: string;
+}
+
 interface IBoardProps {
-    data: {hebrew: string, taatik: string, arabic: string, english: string, }[];
+    data: ISentenceData[];
 }
 
 export default function Board(props: IBoardProps) {
@@ -16,6 +24,7 @@ export default function Board(props: IBoardProps) {
                         taatik={item.taatik}
                         arabic={item.arabic}
                         english={item.english}
+                        notice={item.notice}
                     />
                 </div>
             ))}

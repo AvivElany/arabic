@@ -1,7 +1,7 @@
 import './Default.css'
 
 import { useEffect, useState } from 'react'
-import {  Route, Routes, useLocation } from 'react-router-dom'
+import { Route, Routes } from 'react-router-dom'
 import { useScrollToTop } from '../hooks/useScrollToTop'
 
 // components
@@ -21,28 +21,27 @@ import Suspect from '../pages/Suspect/Suspect';
 import CombatInterrogation from '../pages/CombatInterrogation/CombatInterrogation';
 import DevPage from '../pages/DevPage/DevPage';
 
-// pages
+const INTRO_SEEN_KEY = 'introSeen';
+const INTRO_DURATION_MS = 3500;
 
 export default function Default() {
 
-  const location = useLocation();
-  const [loading, setLoading] = useState(true);
-  const [hasLoaded, setHasLoaded] = useState(false);
+  // Show the intro screen only once per browser session (not on every reload or deep link)
+  const [loading, setLoading] = useState(() => sessionStorage.getItem(INTRO_SEEN_KEY) !== '1');
 
   // Use the custom hook for scroll to top
   useScrollToTop();
 
   useEffect(() => {
-    // Show loading screen only on first visit
-    if (!hasLoaded) {
-      setLoading(true);
+    if (!loading) return;
 
-      setTimeout(() => {
-        setLoading(false);
-        setHasLoaded(true);
-      }, 3500);
-    }
-  }, [hasLoaded]);
+    const timer = setTimeout(() => {
+      sessionStorage.setItem(INTRO_SEEN_KEY, '1');
+      setLoading(false);
+    }, INTRO_DURATION_MS);
+
+    return () => clearTimeout(timer);
+  }, [loading]);
 
   return (
     <div className='Default'>
@@ -54,7 +53,7 @@ export default function Default() {
           <>
             <Navbar />
 
-            <Routes location={location}>
+            <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/suspect" element={<Suspect />} />
               <Route path="/arrest" element={<Arrest />} />

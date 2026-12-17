@@ -1,9 +1,9 @@
 import { FaCarSide, FaClipboardList, FaMapMarkedAlt, FaShieldAlt, FaWalking } from 'react-icons/fa'
 import './Meets.css'
 import { FaHandcuffs } from 'react-icons/fa6'
-import { Link } from 'react-router'
-import { motion, useInView } from 'framer-motion'
-import type { Variants } from 'framer-motion'
+import { Link } from 'react-router-dom'
+import { motion, useInView } from 'motion/react'
+import type { Variants } from 'motion/react'
 import { useRef } from 'react'
 
 /*interface IMeetsProps {
