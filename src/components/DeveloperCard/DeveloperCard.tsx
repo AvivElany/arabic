@@ -12,7 +12,7 @@ export default function DeveloperCard(/*props: IDeveloperCardProps*/) {
                 <div className='profile-image-container'>
                     <img 
                         src="/picture/mainHero.jpg" 
-                        alt="Developer Profile" 
+                        alt="אביב אילני, מפתח האתר" 
                         className='profile-image'
                     />
                     <div className='status-indicator'></div>
@@ -62,7 +62,7 @@ export default function DeveloperCard(/*props: IDeveloperCardProps*/) {
 
             {/* Current Project */}
             <div className='current-project'>
-                <h4>🚀 הפרויקט הנוכחי</h4>
+                <h4><span aria-hidden="true">🚀</span> הפרויקט הנוכחי</h4>
                 <p>אפליקציית לימוד ערבית ושיחון מבצעי ואינטראקטיבי אשר נבנה באמצעות React + TypeScript</p>
             </div>
 

@@ -63,17 +63,21 @@ export default function Vocabulary() {
                 />
                 
                 {/* הודעת תוצאות חיפוש */}
-                {searchTerm && (
-                    <div className="Vocabulary__search-results">
-                        נמצאו {filteredWords} מילים ב־{filteredCategories} קטגוריות עבור "{searchTerm}"
-                    </div>
-                )}
+                <div className="Vocabulary__live" role="status" aria-live="polite">
+                    {searchTerm && (
+                        <div className="Vocabulary__search-results">
+                            נמצאו {filteredWords} מילים ב־{filteredCategories} קטגוריות עבור "{searchTerm}"
+                        </div>
+                    )}
+                </div>
 
                 {/* כפתורי קטגוריות - מוצגים רק כשאין חיפוש */}
                 {!searchTerm && (
                     <div className="Vocabulary__categories">
-                        <div className="category-buttons">
+                        <div className="category-buttons" role="group" aria-label="סינון לפי קטגוריה">
                             <button 
+                                type="button"
+                                aria-pressed={selectedCategory === null}
                                 className={`category-btn ${selectedCategory === null ? 'active' : ''}`}
                                 onClick={() => handleCategorySelect(null)}
                             >
@@ -82,6 +86,8 @@ export default function Vocabulary() {
                             {allCategories.map((category, index) => (
                                 <button 
                                     key={index}
+                                    type="button"
+                                    aria-pressed={selectedCategory === category}
                                     className={`category-btn ${selectedCategory === category ? 'active' : ''}`}
                                     onClick={() => handleCategorySelect(category)}
                                 >
@@ -113,7 +119,7 @@ export default function Vocabulary() {
                     
                     {searchTerm && filteredVocabulary.length === 0 && (
                         <div className="Vocabulary__no-results">
-                            <h3>לא נמצאו תוצאות</h3>
+                            <h2>לא נמצאו תוצאות</h2>
                             <p>נסה לחפש במילה אחרת או נקה את החיפוש</p>
                         </div>
                     )}

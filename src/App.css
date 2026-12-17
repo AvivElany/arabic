@@ -52,18 +52,18 @@
 /* עיצוב רספונסיבי כללי */
 @media (max-width: 480px) {
     body {
-        font-size: 14px;
+        font-size: 0.875rem;
     }
 }
 
 @media (min-width: 481px) and (max-width: 768px) {
     body {
-        font-size: 15px;
+        font-size: 0.9375rem;
     }
 }
 
 @media (min-width: 769px) {
     body {
-        font-size: 16px;
+        font-size: 1rem;
     }
 }

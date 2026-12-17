@@ -2,6 +2,8 @@ import { Link, NavLink } from 'react-router-dom'
 import { useState } from 'react'
 import type { IconType } from 'react-icons'
 import './Navbar.css'
+import ThemeToggle from '../ThemeToggle/ThemeToggle'
+import AccessibilityMenu from '../AccessibilityMenu/AccessibilityMenu'
 import {
     FaHome,
     FaUser,
@@ -31,18 +33,22 @@ export default function Navbar() {
     const toggleNavbar = () => setIsNavOpen(open => !open);
 
     return (
-        <nav className="navbar navbar-expand-lg bg-body-tertiary bottom-navbar" data-bs-theme='dark'>
+        <nav className="navbar navbar-expand-lg bg-body-tertiary bottom-navbar" data-bs-theme='dark' aria-label="ניווט ראשי">
             <div className="container-fluid">
                 <Link to="/" className="navbar-brand" onClick={closeNavbar}>
-                    <img src="/picture/symbol_white.jpg" alt="logo" className="main-symbol" />
-                    <h5 className="nav-name">פק"ל ערבית ללוחמי גדוד 9311</h5>
+                    <img src="/picture/symbol_white.jpg" alt="" className="main-symbol keep-colors" />
+                    <span className="nav-name h5">פק"ל ערבית ללוחמי גדוד 9311</span>
                 </Link>
+                <div className="nav-tools">
+                    <AccessibilityMenu />
+                    <ThemeToggle />
+                </div>
                 <button
                     className="navbar-toggler"
                     type="button"
                     aria-controls="navbarNavDropdown"
                     aria-expanded={isNavOpen}
-                    aria-label="Toggle navigation"
+                    aria-label={isNavOpen ? "סגירת תפריט הניווט" : "פתיחת תפריט הניווט"}
                     onClick={toggleNavbar}
                 >
                     <span className="navbar-toggler-icon"></span>

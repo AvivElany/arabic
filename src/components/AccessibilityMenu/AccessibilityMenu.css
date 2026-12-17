@@ -1,0 +1,179 @@
+/* The panel is dark in both themes, to match the navbar it opens from */
+.a11y-panel {
+    position: fixed;
+    left: 1rem;
+    bottom: calc(80px + 0.75rem);
+    z-index: 1100;
+    width: min(320px, calc(100vw - 2rem));
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+    direction: rtl;
+    text-align: right;
+    padding: 1rem 1.1rem 1.1rem;
+    border-radius: 16px;
+    background: #1d2023;
+    color: #f1f3f4;
+    border: 1px solid rgba(76, 175, 80, 0.45);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+    font-size: 1rem;
+}
+
+.a11y-panel__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+}
+
+.a11y-panel__title {
+    margin: 0;
+    font-size: 1.15rem !important;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.a11y-panel button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.a11y-panel__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: transparent;
+    color: #ffffff;
+}
+
+.a11y-panel__group {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.a11y-panel__label {
+    font-weight: 600;
+}
+
+.a11y-panel__size {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.a11y-panel__size span {
+    min-width: 3.2rem;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.a11y-panel__size button {
+    min-width: 44px;
+    height: 40px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: #2a2e32;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.a11y-panel__size button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.a11y-panel__toggles {
+    list-style: none;
+    margin: 0.5rem 0 0;
+    padding: 0;
+}
+
+.a11y-panel__toggles button {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    min-height: 44px;
+    padding: 0.4rem 0.25rem;
+    border: none;
+    background: transparent;
+    color: #f1f3f4;
+    font-size: 1rem;
+    text-align: right;
+    border-radius: 10px;
+}
+
+.a11y-panel__toggles button:hover {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+/* Switch visual; state is conveyed to assistive tech by aria-pressed */
+.a11y-switch {
+    position: relative;
+    flex-shrink: 0;
+    width: 40px;
+    height: 22px;
+    border-radius: 11px;
+    background: #5f6368;
+    transition: background 0.2s ease;
+}
+
+.a11y-switch::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #ffffff;
+    transition: right 0.2s ease;
+}
+
+button[aria-pressed="true"] .a11y-switch {
+    background: #3f9f45;
+}
+
+button[aria-pressed="true"] .a11y-switch::after {
+    right: 21px;
+}
+
+.a11y-panel__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.a11y-panel__reset {
+    padding: 0.45rem 0.9rem;
+    min-height: 40px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: #2a2e32;
+    color: #ffffff;
+}
+
+.a11y-panel__footer a {
+    color: #8fd694;
+    text-decoration: underline;
+    font-weight: 600;
+}
+
+@media (max-width: 650px) {
+    .a11y-panel {
+        left: 0.5rem;
+        right: 0.5rem;
+        width: auto;
+        bottom: calc(70px + 0.5rem);
+    }
+}

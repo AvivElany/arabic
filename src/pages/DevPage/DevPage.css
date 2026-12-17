@@ -116,3 +116,8 @@
         max-width: 800px;
     }
 }
+
+.greeting a {
+    color: #0a58ca;
+    font-weight: 600;
+}

@@ -22,7 +22,7 @@ body {
 /* מובייל - עד 650px */
 @media (max-width: 650px) {
     body {
-        font-size: 14px;
+        font-size: 0.875rem;
         line-height: 1.5;
     }
     
@@ -46,7 +46,7 @@ body {
 /* טאבלט - 651px עד 900px */
 @media (min-width: 651px) and (max-width: 900px) {
     body {
-        font-size: 15px;
+        font-size: 0.9375rem;
         line-height: 1.6;
     }
     
@@ -70,7 +70,7 @@ body {
 /* דסקטופ קטן - 901px עד 1200px */
 @media (min-width: 901px) and (max-width: 1200px) {
     body {
-        font-size: 16px;
+        font-size: 1rem;
         line-height: 1.6;
     }
     
@@ -94,7 +94,7 @@ body {
 /* דסקטופ גדול - מעל 1200px */
 @media (min-width: 1201px) {
     body {
-        font-size: 16px;
+        font-size: 1rem;
         line-height: 1.7;
     }
     
@@ -121,11 +121,16 @@ img {
     height: auto;
 }
 
+/* Tables keep display:table so screen readers announce rows/columns;
+   horizontal scrolling is done by a wrapping .table-scroll element */
 table {
     width: 100%;
-    overflow-x: auto;
-    display: block;
     white-space: nowrap;
+}
+
+.table-scroll {
+    width: 100%;
+    overflow-x: auto;
 }
 
 @media (max-width: 768px) {

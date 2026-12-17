@@ -8,14 +8,14 @@ import './Footer.css'
 export default function Footer(/*props: IFooterProps*/) {
 
     return (
-        <div className="Footer">
+        <footer className="Footer">
             <div className='footer-parts'>
                 <div className="footer-part1">
                     הפרויקט נוצר באהבה גדולה ובהתנדבות ומיועד לכם ובשבילכם. <br/> גם אם הוא עזר במעט הוא מילא את ייעודו בהצלחה!<br />
                 </div>
 
                 <div className="footer-part2">
-                    <h3>ניווט מהיר</h3>
+                    <h2 className="footer-heading">ניווט מהיר</h2>
                 <ul>
                     <li><a href="https://milon.madrasafree.com/" target='_blank' rel='noopener noreferrer'>מילון ערבי-עברי</a></li>
                     <li><a href='https://www.arabic-keyboard.org/' target='_blank' rel='noopener noreferrer'>מקלדת ערבית</a></li>
@@ -25,9 +25,15 @@ export default function Footer(/*props: IFooterProps*/) {
                 </div>
 
                 <div className="footer-part3">
-                    <img src="/picture/logo-salam.jpg" alt="logo" className="symbol" />
+                    <img src="/picture/logo-salam.jpg" alt="" className="symbol" />
                 </div>
             </div>
+
+            <nav className="footer-legal" aria-label="מידע משפטי">
+                <Link to="/accessibility">הצהרת נגישות</Link>
+                <span aria-hidden="true">|</span>
+                <Link to="/privacy">מדיניות פרטיות</Link>
+            </nav>
 
             <div className="footer-credits">
                 <p>
@@ -35,6 +41,6 @@ export default function Footer(/*props: IFooterProps*/) {
                     &nbsp;<Link className="god" to="/DevPage">לאביב אילני מפתח פולסטאק</Link>&nbsp;
                     | © {new Date().getFullYear()}</p>
             </div>
-        </div>
+        </footer>
     )
 }

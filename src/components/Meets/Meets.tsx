@@ -56,14 +56,15 @@ export default function Meets(/*props: IMeetsProps*/) {
 
     return (
         <div className='Meets' ref={ref}>
-            <motion.h1 
+            <motion.h2 
+                className='meets-title'
                 dir='rtl'
                 initial={{ opacity: 0, y: -30 }}
                 animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: -30 }}
                 transition={{ duration: 0.8 }}
             >
                 איפה השפה הערבית פוגשת אותנו?
-            </motion.h1>
+            </motion.h2>
             <motion.p
                 initial={{ opacity: 0, y: -20 }}
                 animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: -20 }}

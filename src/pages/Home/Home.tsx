@@ -17,7 +17,7 @@ export default function Home(/*props: IHomeProps*/) {
             <Importance />
             <Meets />
             <Dialect />
-            <Contact />
+            <Contact headingLevel={2} />
         </div>
     )
 }

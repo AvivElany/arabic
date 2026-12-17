@@ -78,9 +78,9 @@ export default function Hero(/*props: IHeroProps*/) {
                         transition={{ duration: 0.5, delay: 1 }}
                         whileHover={{ scale: 1.05 }}
                     >
-                        <span className="developing-icon">🚧</span>
+                        <span className="developing-icon" aria-hidden="true">🚧</span>
                         <span className="developing-text">המערכת במהלך פיתוח ושיפורים נוספים</span>
-                        <span className="developing-icon">🚧</span>
+                        <span className="developing-icon" aria-hidden="true">🚧</span>
                     </motion.div>
                 )}
                 <motion.p 

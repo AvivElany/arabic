@@ -93,7 +93,7 @@
     margin: 2rem auto;
     background: white;
     border-radius: 12px;
-    overflow: hidden;
+    overflow-x: auto;
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
     border: 2px solid #e3f2fd;
 }
@@ -163,7 +163,7 @@
 
 .hebrew-letter {
     font-weight: 600;
-    color: #1976d2;
+    color: #1565c0;
     font-size: 1.1rem;
     direction: rtl;
 }

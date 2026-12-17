@@ -42,40 +42,41 @@ export default function ArabicAlphabetTable() {
             {/* מידע כללי */}
             <div className="alphabet-info">
                 <div className="info-card">
-                    <h3>🔤 סך הכל אותיות</h3>
+                    <h3><span aria-hidden="true">🔤</span> סך הכל אותיות</h3>
                     <p className="info-number">{letters.length}</p>
                 </div>
                 <div className="info-card">
-                    <h3>🔄 צורות שונות</h3>
+                    <h3><span aria-hidden="true">🔄</span> צורות שונות</h3>
                     <p className="info-text">כל אות יכולה להופיע ב-4 צורות שונות</p>
                 </div>
                 <div className="info-card">
-                    <h3>📖 כיוון כתיבה</h3>
+                    <h3><span aria-hidden="true">📖</span> כיוון כתיבה</h3>
                     <p className="info-text">מימין לשמאל</p>
                 </div>
             </div>
 
             {/* הטבלה */}
-            <div className="alphabet-table-wrapper">
+            <div className="alphabet-table-wrapper table-scroll" tabIndex={0} role="region" aria-label="טבלת האלפבית (ניתן לגלול לרוחב)">
                 <table className="alphabet-table">
+                    <caption className="sr-only">אותיות האלפבית הערבי וצורותיהן</caption>
                     <thead>
                         <tr>
-                            <th>שם האות</th>
-                            <th>צורה בודדת</th>
-                            <th>בתחילת מילה</th>
-                            <th>באמצע מילה</th>
-                            <th>בסוף מילה</th>
-                            <th>תעתיק עברי</th>
+                            <th scope="col">שם האות</th>
+                            <th scope="col">צורה בודדת</th>
+                            <th scope="col">בתחילת מילה</th>
+                            <th scope="col">באמצע מילה</th>
+                            <th scope="col">בסוף מילה</th>
+                            <th scope="col">תעתיק עברי</th>
                         </tr>
                     </thead>
                     <tbody>
                         {letters.map((letter, index) => (
                             <tr key={index} className="letter-row">
                                 <td className="letter-name">{letter.name}</td>
-                                <td className="arabic-letter isolated">{letter.isolated}</td>
-                                <td className="arabic-letter initial">{letter.initial}</td>
-                                <td className="arabic-letter medial">{letter.medial}</td>
-                                <td className="arabic-letter final">{letter.final}</td>
+                                <td className="arabic-letter isolated" lang="ar">{letter.isolated}</td>
+                                <td className="arabic-letter initial" lang="ar">{letter.initial}</td>
+                                <td className="arabic-letter medial" lang="ar">{letter.medial}</td>
+                                <td className="arabic-letter final" lang="ar">{letter.final}</td>
                                 <td className="hebrew-letter">{letter.hebrew}</td>
                             </tr>
                         ))}
@@ -86,22 +87,22 @@ export default function ArabicAlphabetTable() {
 
             {/* הסבר על הצורות השונות */}
             <div className="forms-explanation">
-                <h3><span className='letter-explanation-symbol'>💡</span> הסבר על הצורות השונות של האותיות</h3>
+                <h3><span className='letter-explanation-symbol' aria-hidden='true'>💡</span> הסבר על הצורות השונות של האותיות</h3>
                 <div className="explanation-grid">
                     <div className="explanation-item">
-                        <h4>🔹 צורה בודדת</h4>
+                        <h4><span aria-hidden="true">🔹</span> צורה בודדת</h4>
                         <p>כאשר האות עומדת לבדה או בסוף מילה שלא מתחברת</p>
                     </div>
                     <div className="explanation-item">
-                        <h4>🔸 בתחילת מילה</h4>
+                        <h4><span aria-hidden="true">🔸</span> בתחילת מילה</h4>
                         <p>כאשר האות פותחת מילה ומתחברת לאות הבאה</p>
                     </div>
                     <div className="explanation-item">
-                        <h4>🔹 באמצע מילה</h4>
+                        <h4><span aria-hidden="true">🔹</span> באמצע מילה</h4>
                         <p>כאשר האות נמצאת באמצע ומתחברת משני הצדדים</p>
                     </div>
                     <div className="explanation-item">
-                        <h4>🔸 בסוף מילה</h4>
+                        <h4><span aria-hidden="true">🔸</span> בסוף מילה</h4>
                         <p>כאשר האות סוגרת את המילה ומתחברת מהצד הימני</p>
                     </div>
                 </div>

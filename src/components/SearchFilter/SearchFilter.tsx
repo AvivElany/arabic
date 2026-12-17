@@ -24,7 +24,8 @@ export default function SearchFilter({ onSearch, placeholder = "חפש מילה.
         <div className="SearchFilter">
             <div className="SearchFilter__container">
                 <input
-                    type="text"
+                    type="search"
+                    aria-label={placeholder}
                     value={searchTerm}
                     onChange={handleChange}
                     placeholder={placeholder}
@@ -32,6 +33,7 @@ export default function SearchFilter({ onSearch, placeholder = "חפש מילה.
                 />
                 {searchTerm && (
                     <button 
+                        type="button"
                         onClick={clearSearch}
                         className="SearchFilter__clear"
                         aria-label="נקה חיפוש"
@@ -39,7 +41,7 @@ export default function SearchFilter({ onSearch, placeholder = "חפש מילה.
                         ✕
                     </button>
                 )}
-                <div className="SearchFilter__icon">🔍</div>
+                <div className="SearchFilter__icon" aria-hidden="true">🔍</div>
             </div>
         </div>
     )

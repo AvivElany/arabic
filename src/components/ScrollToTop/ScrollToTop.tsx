@@ -28,9 +28,9 @@ export default function ScrollToTopButton({ showBelow = 300 }: ScrollToTopButton
         <button
             className="scroll-to-top-btn"
             onClick={handleClick}
-            aria-label="Scroll to top"
+            aria-label="חזרה לראש העמוד"
         >
-        ↑
+            <span aria-hidden="true">↑</span>
         </button>
     );
 }

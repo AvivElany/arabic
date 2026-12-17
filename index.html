@@ -3,12 +3,27 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/picture/favicon.png" />
-    <link href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@600&display=swap" rel="stylesheet">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content='פק"ל שיחון ולימוד ערבית מדוברת ללוחמים בפעילות מבצעית: משפטי מעצר, צ&#39;קפוסט, אוצר מילים ואלפבית.' />
+    <meta name="color-scheme" content="light dark" />
     <title>פק"ל ערבית ללוחמי חי"ר</title>
+    <!-- Apply saved theme / accessibility preferences before first paint (no flash). Keep in sync with src/preferences/preferences.ts -->
+    <script>
+      (function () {
+        try {
+          var p = JSON.parse(localStorage.getItem('sitePreferences') || '{}');
+          var theme = p.theme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          var el = document.documentElement;
+          el.setAttribute('data-theme', theme);
+          el.setAttribute('data-bs-theme', theme);
+          var scales = [1, 1.125, 1.25, 1.5];
+          if (p.fontScale) el.style.fontSize = (scales[p.fontScale] || 1) * 100 + '%';
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
+    <noscript>האתר דורש JavaScript כדי לפעול.</noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

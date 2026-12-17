@@ -2,6 +2,7 @@ import './Contact.css'
 import { motion } from "motion/react"
 import type { Variants } from "motion/react"
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { ImHappy } from "react-icons/im";
 import Title from '../Title/Title';
 
@@ -46,13 +47,14 @@ const fadeInput: Variants = {
     }
 };
 
-export default function Contact() {
+export default function Contact({ headingLevel = 1 }: { headingLevel?: 1 | 2 }) {
     const [formData, setFormData] = useState({
         name: '',
         phone: '',
         email: '',
         message: ''
     });
+    const [consent, setConsent] = useState(false);
 
     const [isSent, setIsSent] = useState(false);
     const [isError, setIsError] = useState(false);
@@ -86,6 +88,7 @@ export default function Contact() {
                 setIsSent(true);
                 form.reset();
                 setFormData({ name: '', phone: '', email: '', message: '' });
+                setConsent(false);
             } else {
                 setIsError(true);
             }
@@ -107,7 +110,7 @@ export default function Contact() {
                 ease: [0.25, 0.46, 0.45, 0.94] 
             }}
         >
-            <Title title="צור קשר" />
+            <Title title="צור קשר" level={headingLevel} />
             
             <motion.p 
                 className="contact-paragragh"
@@ -183,7 +186,7 @@ export default function Contact() {
                         viewport={{ once: true }}
                     >
                         <label htmlFor="name">
-                            שם מלא 
+                            שם מלא <span className="required-mark" aria-hidden="true">*</span>
                         </label>
                         <motion.input
                             variants={fadeInput}
@@ -193,6 +196,7 @@ export default function Contact() {
                             type="text"
                             id="name"
                             name="name"
+                            autoComplete="name"
                             required
                             aria-required="true"
                             disabled={loading}
@@ -209,7 +213,7 @@ export default function Contact() {
                         viewport={{ once: true }}
                     >
                         <label htmlFor="phone">
-                            טלפון 
+                            טלפון <span className="optional-mark">(לא חובה)</span>
                         </label>
                         <motion.input
                             variants={fadeInput}
@@ -219,8 +223,8 @@ export default function Contact() {
                             type="tel"
                             id="phone"
                             name="phone"
-                            required
-                            aria-required="true"
+                            autoComplete="tel"
+                            dir="ltr"
                             disabled={loading}
                             value={formData.phone}
                             onChange={handleChange}
@@ -235,7 +239,7 @@ export default function Contact() {
                         viewport={{ once: true }}
                     >
                         <label htmlFor="email">
-                            כתובת מייל 
+                            כתובת מייל <span className="required-mark" aria-hidden="true">*</span>
                         </label>
                         <motion.input
                             variants={fadeInput}
@@ -245,6 +249,8 @@ export default function Contact() {
                             type="email"
                             id="email"
                             name="email"
+                            autoComplete="email"
+                            dir="ltr"
                             required
                             aria-required="true"
                             disabled={loading}
@@ -261,7 +267,7 @@ export default function Contact() {
                         viewport={{ once: true }}
                     >
                         <label htmlFor="message">
-                            הודעה 
+                            הודעה <span className="required-mark" aria-hidden="true">*</span>
                         </label>
                         <motion.textarea
                             variants={fadeInput}
@@ -278,6 +284,28 @@ export default function Contact() {
                             placeholder="כתוב כאן את הודעתך..."
                         />
                     </motion.div>
+
+                    <div className="privacy-notice">
+                        <p id="privacy-notice-text">
+                            הפרטים ישמשו רק כדי לחזור אליך בנוגע לפנייה. אין חובה חוקית למסור אותם, ובלעדיהם לא נוכל להשיב.
+                            הפנייה מועברת דרך שירות Formspree. פרטים נוספים ב<Link to="/privacy">מדיניות הפרטיות</Link>.
+                        </p>
+                        <p className="privacy-warning">אין לשלוח בטופס מידע מסווג, מבצעי או פרטים מזהים של אחרים.</p>
+                        <label className="consent-label" htmlFor="privacyConsent">
+                            <input
+                                type="checkbox"
+                                id="privacyConsent"
+                                name="privacyConsent"
+                                value="yes"
+                                required
+                                aria-describedby="privacy-notice-text"
+                                checked={consent}
+                                onChange={e => setConsent(e.target.checked)}
+                                disabled={loading}
+                            />
+                            קראתי את מדיניות הפרטיות ואני מסכים/ה לשליחת הפרטים
+                        </label>
+                    </div>
 
                     <motion.button
                         variants={fadeSubmit}
