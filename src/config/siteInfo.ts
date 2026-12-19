@@ -7,8 +7,9 @@ export const siteInfo = {
     siteName: 'פק"ל ערבית ללוחמים',
     owner: 'אביב אילני',
     accessibilityCoordinator: 'אביב אילני',
-    email: '',
+    email: 'AvivElany@gmail.com',
     phone: '',
+    portfolio: 'https://www.AvivElany.com/',
     contactFormPath: '/contact',
     // Update these whenever the statement / policy text changes
     accessibilityStatementUpdated: '17.12.2026',

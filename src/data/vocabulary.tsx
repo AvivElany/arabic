@@ -7,7 +7,6 @@ export interface IWord {
 
 export interface IVocabularyCategory {
     category: string;
-    /** first-contact words: shown under "חיוני בשטח" */
     essential?: boolean;
     words: IWord[];
 }
