@@ -15,7 +15,7 @@ export default function Checkpost() {
 
             <section className="routine-section" aria-labelledby="mashtuba-title">
                 <h2 id="mashtuba-title" className="routine-section__title">רכב חשוד כגנוב (משטובה)</h2>
-                <p className="routine-section__lead">במקרה שמצאנו רכב שחשוד כגנוב – מה אומרים?</p>
+                <p className="routine-section__lead">במקרה שמצאנו רכב שחשוד כגנוב - מה אומרים?</p>
                 <Board data={mashtuba} label="משפטים לרכב חשוד" />
             </section>
         </div>

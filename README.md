@@ -1,5 +1,5 @@
 
-# 🟢 Arabic Learning Project – מערכת ללימוד ערבית ללוחמים
+# 🟢 Arabic Learning Project - מערכת ללימוד ערבית ללוחמים
 
 מערכת אינטראקטיבית ללימוד ערבית בניב פלסטיני, שפותחה במיוחד עבור לוחמים בצה״ל בשטח.  
 המערכת כוללת שיחון מבצעי, טבלאות אוצר מילים, תעתיק עם ניקוד, תרגום לעברית ואנגלית, דפי תרגול לפי מצבים מבצעיים, וכן ממשק משתמש רספונסיבי ונוח גם לנייד.
@@ -31,7 +31,7 @@
 - Vite
 - Tailwind CSS
 - React Router
-- Vercel – Deploy
+- Vercel - Deploy
 - Hooks, Dynamic Routing, Code Splitting
 
 ---
@@ -56,7 +56,7 @@ Arabic/
 
 ---
 
-## 📦 דוגמת קוד – מבנה של מילה באוצר מילים
+## 📦 דוגמת קוד - מבנה של מילה באוצר מילים
 
 ```ts
 {
@@ -69,7 +69,7 @@ Arabic/
 
 ---
 
-## 🔍 דוגמת קוד – שימוש ב־useSearchFilter
+## 🔍 דוגמת קוד - שימוש ב־useSearchFilter
 
 ```tsx
 const { filteredWords, handleSearch } = useSearchFilter(words);
@@ -93,7 +93,7 @@ return (
 
 ---
 
-## 🖼️ תמונות מסך – דוגמאות (להוספה)
+## 🖼️ תמונות מסך - דוגמאות (להוספה)
 
 ```md
 ![נוהל מעצר חשוד](https://arabic-plum.vercel.app/suspect)

@@ -5,8 +5,8 @@ import { routines } from '../../data/routines'
 const resources = [
     { href: 'https://milon.madrasafree.com/', label: 'מילון ערבי-עברי' },
     { href: 'https://www.arabic-keyboard.org/', label: 'מקלדת ערבית' },
-    { href: 'https://he.wikipedia.org/wiki/%D7%A2%D7%A8%D7%91%D7%99%D7%AA', label: 'ערבית – ויקיפדיה' },
-    { href: 'https://he.wikibooks.org/wiki/%D7%A2%D7%A8%D7%91%D7%99%D7%AA', label: 'שיעורי ערבית – ויקיספר' },
+    { href: 'https://he.wikipedia.org/wiki/%D7%A2%D7%A8%D7%91%D7%99%D7%AA', label: 'ערבית - ויקיפדיה' },
+    { href: 'https://he.wikibooks.org/wiki/%D7%A2%D7%A8%D7%91%D7%99%D7%AA', label: 'שיעורי ערבית - ויקיספר' },
 ]
 
 export default function Footer() {
@@ -16,7 +16,7 @@ export default function Footer() {
             <div className="footer__inner">
                 <div className="footer__about">
                     <p className="footer__brand">פק"ל ערבית ללוחמים</p>
-                    <p>הפרויקט נוצר באהבה גדולה ובהתנדבות, ומיועד לכם ובשבילכם. גם אם עזר במעט – מילא את ייעודו.</p>
+                    <p>הפרויקט נוצר באהבה גדולה ובהתנדבות, ומיועד לכם ובשבילכם. גם אם עזר במעט - מילא את ייעודו.</p>
                     <p className="footer__warning">אין להזין באתר מידע מסווג.</p>
                 </div>
 
